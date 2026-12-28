@@ -116,7 +116,6 @@ function shell() {
 }
 function boot() {
   if (!ME) { try { const id = +localStorage.getItem('hms-user'); const u = id && get('users', id); if (u && u.active) ME = u; } catch (e) {} }
-  applyTheme();
   if (!ME) { showLogin(); return; }
   shell(); render();
 }

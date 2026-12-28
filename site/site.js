@@ -158,7 +158,7 @@ function confirmBooking(typeId) {
 }
 
 function boot() {
-  applyTheme(); document.body.className = 'lang-' + LANG; document.documentElement.lang = LANG === 'bn' ? 'bn' : 'en';
+  document.body.className = 'lang-' + LANG; document.documentElement.lang = LANG === 'bn' ? 'bn' : 'en';
   document.getElementById('site').innerHTML = page(); renderRooms();
   const hdr = document.getElementById('hdr'); const onS = () => hdr.classList.toggle('solid', window.scrollY > 40); onS();
   window.onscroll = onS;

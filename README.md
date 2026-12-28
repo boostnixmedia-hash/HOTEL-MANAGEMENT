@@ -9,7 +9,7 @@ A working demo of a hotel management system with 17 modules: Dashboard, Room Man
 - **Hotel website** (`index.html`, opens first): home, rooms with photos, prices and amenities, restaurant menu, gallery, contact and map, and online booking. Guests pick dates, see free rooms and get a booking number; the booking lands in the software's booking calendar as a pending website booking. Guests never see dashboards, other guests, payments, staff, salaries, expenses, stock or reports.
 - **Staff software** (`staff.html`, the small *Staff Login* button at the top of the website).
 
-Hotel name, logo and colour theme are set once in Settings and change the website, login page, menu, invoices and print.
+Hotel name and logo are set once in Settings and change the website, login page, menu, invoices and print.
 
 ## Try it
 

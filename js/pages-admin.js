@@ -247,7 +247,6 @@ PAGES.settings = el => {
   if (S0.tab === 'hotel') {
     B.innerHTML = '<div class="grid g-main"><div>' + form([
       ['hotel_name', tb('Hotel name', 'হোটেলের নাম'), 'text', { req: 1, col: 'full', help: tb('Shown on the login page, menu, invoices and browser tab', 'লগইন পেজ, মেনু, ইনভয়েস আর ব্রাউজার ট্যাবে দেখাবে') }],
-      ['theme', tb('Colour theme', 'রঙের থিম'), 'select', { col: 'full', blank: false, opts: [['', tb('Classic navy (default)', 'ক্লাসিক নেভি (ডিফল্ট)')]].concat(Object.entries(THEMES).map(([k, v]) => [k, tb(v[0], v[1])])), help: tb('Changes the colours of the website, login, menu, invoices and print', 'ওয়েবসাইট, লগইন, মেনু, ইনভয়েস আর প্রিন্টের রং বদলাবে') }],
       ['tagline', tb('Tagline', 'ট্যাগলাইন'), 'text', { col: 'full' }], ['address', tb('Address', 'ঠিকানা'), 'textarea', { col: 'full', rows: 2 }],
       ['phone', tb('Phone', 'ফোন'), 'tel'], ['email', 'Email', 'email'], ['website', tb('Website', 'ওয়েবসাইট')], ['bin', tb('VAT BIN', 'ভ্যাট বিআইএন')], ['star', tb('Star rating', 'স্টার রেটিং'), 'select', { opts: [[3, '3 ★'], [4, '4 ★'], [5, '5 ★']], blank: false }]
     ]) + '</div>' +

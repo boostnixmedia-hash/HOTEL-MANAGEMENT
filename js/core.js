@@ -7,25 +7,6 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const ASSET = (document.documentElement.dataset.base || '');
 const A = p => (!p || /^(data:|https?:|\/|blob:)/.test(p)) ? p : ASSET + p;
-/* Brand colour themes: chosen once in Settings, used by the website, login, menu, invoices and print */
-const THEMES = {
-  navy: ['Royal Navy & Gold', 'রয়্যাল নেভি ও গোল্ড', '#14284b', '#1d3a68', '#0b1a33', '#0a1630', '#c5a467', '#9a7b3f', '#f3efe6'],
-  emerald: ['Emerald & Gold', 'এমেরাল্ড সবুজ ও গোল্ড', '#0f4a3a', '#17604c', '#0a3328', '#082a20', '#c9a85c', '#977a36', '#efece0'],
-  burgundy: ['Burgundy & Gold', 'মেরুন ও গোল্ড', '#6b1a2b', '#852538', '#4a0f1c', '#3a0b16', '#c9a45c', '#97773a', '#f3ece4'],
-  black: ['Black & Champagne', 'কালো ও শ্যাম্পেন গোল্ড', '#1f1f22', '#333338', '#121214', '#0c0c0d', '#c8a86b', '#94784a', '#f0ede6'],
-  purple: ['Royal Purple & Gold', 'রয়্যাল পার্পল ও গোল্ড', '#4a2470', '#5e3189', '#32174f', '#26113d', '#c9a45c', '#93733a', '#efe9f1']
-};
-function applyTheme() {
-  const k = (typeof DB !== 'undefined' && DB && DB.t.settings[0] && DB.t.settings[0].theme) || '';
-  let el = document.getElementById('brand-theme');
-  if (!THEMES[k]) { if (el) el.remove(); return; }
-  const [, , p, p2, pd, side, g, gd, soft] = THEMES[k];
-  if (!el) { el = document.createElement('style'); el.id = 'brand-theme'; document.head.appendChild(el); }
-  el.textContent = ':root{--p:' + p + ';--p2:' + p2 + ';--pd:' + pd + ';--side:' + side + ';--gold:' + g + ';--gold-d:' + gd + ';--gold-s:' + soft + ';--navy:' + p + ';--navy-d:' + pd + ';--soft:' + soft + '}' +
-    (document.getElementById('site') ? '.foot{background:' + side + '}.hero::after{background:linear-gradient(180deg,' + pd + '99 0%,' + pd + '22 35%,' + pd + 'cc 100%)}' : '.login .art::before{background:linear-gradient(180deg,' + pd + 'd9,' + pd + '33 40%,' + pd + 'ee)}') +
-    '@media print{:root,:root[data-theme=dark]{--p:' + p + ';--gold:' + g + '}}';
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = p;
-}
 const cssv = (n, d) => (getComputedStyle(document.documentElement).getPropertyValue(n) || '').trim() || d;
 const h = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const FRAMED = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
