@@ -3,9 +3,9 @@
 /* Brand: logo images come from Settings (navy for light backgrounds, white for dark ones) */
 function brandImg(variant = 'navy', hgt = 44, cls = 'blogo') {
   const st = S(); const src = variant === 'white' ? (st.logo_white || 'img/logo-white.webp') : (st.logo_navy || 'img/logo-navy.webp');
-  return '<img class="' + cls + '" src="' + h(src) + '" alt="' + h(st.hotel_name || '') + '" style="height:' + hgt + 'px">';
+  return '<img class="' + cls + '" src="' + h(A(src)) + '" alt="' + h(st.hotel_name || '') + '" style="height:' + hgt + 'px">';
 }
-function markSvg(size = 40) { return '<img class="bmark" src="img/favicon.png" alt="" width="' + size + '" height="' + size + '">'; }
+function markSvg(size = 40) { const st = S(); if (st.logo_navy) return '<span class="bmark bm-txt" aria-hidden="true">' + h(String(st.hotel_name || 'H').trim().charAt(0)) + '</span>'; return '<img class="bmark" src="' + A('img/favicon.png') + '" alt="" width="' + size + '" height="' + size + '">'; }
 const FOOD_PHOTO = { 'Paratha with chicken curry': 'paratha-curry', 'Morog polao': 'morog-polao', 'Bhuna khichuri with beef': 'khichuri', 'Chicken tikka masala': 'tikka-masala', 'Rice with dal & curry': 'rice-dal', 'Beef rezala': 'rezala', 'Tom yum soup': 'tom-yum', 'Szechuan chicken noodles': 'noodles', 'Sweet & sour chicken': 'sweet-sour', 'Tandoori chicken': 'tandoori', 'Glazed doughnuts': 'doughnuts', 'Chocolate parfait': 'parfait', 'Iced lemon tea': 'iced-tea', 'Mineral water (1L)': 'water', 'Masala tea': 'masala-tea', 'Kacchi biryani (mutton)': 'kacchi', 'Chicken fried rice': 'fried-rice', 'Pancakes with maple syrup': 'pancakes', 'Mixed grill platter': 'grill', 'Grilled salmon': 'salmon', 'Fresh fruit platter': 'fruit', 'Espresso': 'espresso', 'Fresh lime soda': 'lime-soda', 'Club sandwich with fries': 'sandwich', 'Full American breakfast': 'breakfast', 'New York cheesecake': 'cheesecake', 'Caesar salad': 'caesar', 'Beef burger deluxe': 'burger', 'Cappuccino': 'cappuccino', 'BBQ chicken (half)': 'bbq-chicken', 'Fresh orange juice': 'orange-juice', 'Beef steak (tenderloin)': 'steak', 'Chocolate lava cake': 'lava-cake', 'Vegetable chow mein': 'chow-mein', 'Chicken Alfredo pasta': 'alfredo' };
 function seedDB() {
   let s = 20261228; const rnd = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
@@ -111,7 +111,7 @@ function seedDB() {
   // restaurant
   const cats = ['Breakfast', 'Bangladeshi', 'Chinese & Thai', 'Continental', 'Grill & BBQ', 'Desserts', 'Beverages'];
   cats.forEach((n, i) => ins('menu_categories', { name: n, sort: i }));
-  [[1, 'Full American breakfast', 950], [1, 'Paratha with chicken curry', 420, 1], [1, 'Pancakes with maple syrup', 550, 1], [1, 'Fresh fruit platter', 480, 1],
+  [[1, 'Full American breakfast', 950], [1, 'Paratha with chicken curry', 420], [1, 'Pancakes with maple syrup', 550, 1], [1, 'Fresh fruit platter', 480, 1],
    [2, 'Kacchi biryani (mutton)', 980], [2, 'Morog polao', 760], [2, 'Bhuna khichuri with beef', 690], [2, 'Chicken tikka masala', 790], [2, 'Rice with dal & curry', 380, 1], [2, 'Beef rezala', 820],
    [3, 'Tom yum soup', 520], [3, 'Chicken fried rice', 620], [3, 'Szechuan chicken noodles', 650], [3, 'Vegetable chow mein', 540, 1], [3, 'Sweet & sour chicken', 780],
    [4, 'Grilled salmon', 1850], [4, 'Chicken Alfredo pasta', 890], [4, 'Caesar salad', 640, 1], [4, 'Beef steak (tenderloin)', 2200], [4, 'Club sandwich with fries', 690],

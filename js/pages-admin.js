@@ -102,10 +102,10 @@ PAGES.reports = el => {
       '<div class="row between" style="padding:12px 16px;border-top:1px solid var(--line);font-weight:800;flex-wrap:wrap"><span>' + t('Total') + '</span><span class="num">' + tb('Revenue ', 'আয় ') + money(R.revenue) + ' · ' + tb('Collected ', 'আদায় ') + money(R.coll) + ' · ' + tb('Expenses ', 'খরচ ') + money(R.exp) + '</span></div></div>';
   }
   B.innerHTML = html;
-  barChart('chRev', labels, [{ name: tb('Revenue', 'আয়'), data: R.daily.map(x => x.roomRev + x.rest + x.other), color: '#1b3a6b' }]);
-  barChart('chOcc', labels, [{ name: tb('Occupancy', 'অকুপেন্সি'), data: R.daily.map(x => x.occ), color: '#b08d57' }], { line: 1, pct: 1 });
+  barChart('chRev', labels, [{ name: tb('Revenue', 'আয়'), data: R.daily.map(x => x.roomRev + x.rest + x.other), color: cssv('--p', '#1b3a6b') }]);
+  barChart('chOcc', labels, [{ name: tb('Occupancy', 'অকুপেন্সি'), data: R.daily.map(x => x.occ), color: cssv('--gold', '#b08d57') }], { line: 1, pct: 1 });
   barChart('chIE', labels, [{ name: tb('Income', 'আয়'), data: R.daily.map(x => x.roomRev + x.rest + x.other), color: '#1f8a4c' }, { name: tb('Expenses', 'খরচ'), data: R.daily.map(x => x.exp), color: '#c8312f' }]);
-  barChart('chRR', labels, [{ name: tb('Rooms', 'রুম'), data: R.daily.map(x => x.roomRev), color: '#1b3a6b' }, { name: tb('Restaurant', 'রেস্টুরেন্ট'), data: R.daily.map(x => x.rest), color: '#b08d57' }]);
+  barChart('chRR', labels, [{ name: tb('Rooms', 'রুম'), data: R.daily.map(x => x.roomRev), color: cssv('--p', '#1b3a6b') }, { name: tb('Restaurant', 'রেস্টুরেন্ট'), data: R.daily.map(x => x.rest), color: cssv('--gold', '#b08d57') }]);
   bindRange(S0, 'repR');
   ACT.repTab = k => { S0.tab = k; rerender(); };
   ACT.repCsv = () => csv('report-' + S0.from + '-to-' + S0.to + '.csv', ['Date', 'Rooms sold', 'Occupancy %', 'Room revenue', 'Restaurant', 'Other', 'Collected', 'Expenses'], R.daily.map(x => [x.d, x.sold, Math.round(x.occ * 10) / 10, x.roomRev, x.rest, x.other, x.coll, x.exp]));
@@ -247,6 +247,7 @@ PAGES.settings = el => {
   if (S0.tab === 'hotel') {
     B.innerHTML = '<div class="grid g-main"><div>' + form([
       ['hotel_name', tb('Hotel name', 'হোটেলের নাম'), 'text', { req: 1, col: 'full', help: tb('Shown on the login page, menu, invoices and browser tab', 'লগইন পেজ, মেনু, ইনভয়েস আর ব্রাউজার ট্যাবে দেখাবে') }],
+      ['theme', tb('Colour theme', 'রঙের থিম'), 'select', { col: 'full', blank: false, opts: [['', tb('Classic navy (default)', 'ক্লাসিক নেভি (ডিফল্ট)')]].concat(Object.entries(THEMES).map(([k, v]) => [k, tb(v[0], v[1])])), help: tb('Changes the colours of the website, login, menu, invoices and print', 'ওয়েবসাইট, লগইন, মেনু, ইনভয়েস আর প্রিন্টের রং বদলাবে') }],
       ['tagline', tb('Tagline', 'ট্যাগলাইন'), 'text', { col: 'full' }], ['address', tb('Address', 'ঠিকানা'), 'textarea', { col: 'full', rows: 2 }],
       ['phone', tb('Phone', 'ফোন'), 'tel'], ['email', 'Email', 'email'], ['website', tb('Website', 'ওয়েবসাইট')], ['bin', tb('VAT BIN', 'ভ্যাট বিআইএন')], ['star', tb('Star rating', 'স্টার রেটিং'), 'select', { opts: [[3, '3 ★'], [4, '4 ★'], [5, '5 ★']], blank: false }]
     ]) + '</div>' +

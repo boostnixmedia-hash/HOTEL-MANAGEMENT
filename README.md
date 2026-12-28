@@ -1,12 +1,19 @@
-# Northmere House · Hotel Management System (demo)
+# Northmere House · Hotel website + Hotel Management System (demo)
 
 A working demo of a hotel management system with 17 modules: Dashboard, Room Management, Room Categories, Booking & Reservation, Guest Management, Check-in / Check-out, Billing & Invoice, Payment Management, Restaurant Management, Housekeeping, Employee Management, Expenses Management, Inventory Management, Supplier Management, Reports & Analytics, User & Role Management and Settings.
 
 **Live demo:** https://boostnixmedia-hash.github.io/HOTEL-MANAGEMENT/
 
+## Two parts, one link
+
+- **Hotel website** (`index.html`, opens first): home, rooms with photos, prices and amenities, restaurant menu, gallery, contact and map, and online booking. Guests pick dates, see free rooms and get a booking number; the booking lands in the software's booking calendar as a pending website booking. Guests never see dashboards, other guests, payments, staff, salaries, expenses, stock or reports.
+- **Staff software** (`staff.html`, the small *Staff Login* button at the top of the website).
+
+Hotel name, logo and colour theme are set once in Settings and change the website, login page, menu, invoices and print.
+
 ## Try it
 
-Tap a role on the login screen. Demo accounts:
+Open Staff Login and tap a role. Demo accounts:
 
 | Role | Username | Password |
 |---|---|---|

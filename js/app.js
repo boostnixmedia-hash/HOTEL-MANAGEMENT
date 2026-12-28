@@ -46,7 +46,7 @@ function showLogin(err) {
     '<div class="feat">' + [tb('17 modules', '১৭টি মডিউল'), tb('Booking calendar', 'বুকিং ক্যালেন্ডার'), tb('VAT invoice', 'ভ্যাট ইনভয়েস'), 'bKash · Nagad · Card', tb('Staff roles', 'স্টাফ রোল'), 'বাংলা / English'].map(x => '<span>' + h(x) + '</span>').join('') + '</div></div>' +
     '<small style="opacity:.7">© ' + new Date().getFullYear() + ' ' + h(st.hotel_name) + '</small></div>' +
     '<div class="form-side"><form class="form" id="loginForm" novalidate>' +
-    '<div class="row between" style="flex-wrap:nowrap"><div class="login-logo">' + brandImg(document.documentElement.dataset.theme === 'dark' ? 'white' : 'navy', 46, 'blogo themed') + '</div><button type="button" class="icon-btn" data-a="lang" aria-label="Language"><span class="lang-pill">' + (LANG === 'bn' ? 'EN' : 'বাং') + '</span></button></div>' +
+    '<div class="row between" style="flex-wrap:nowrap"><div class="login-logo">' + brandImg(document.documentElement.dataset.theme === 'dark' ? 'white' : 'navy', 46, 'blogo themed') + '</div><div class="row" style="gap:8px;flex-wrap:nowrap"><a class="btn sm" href="index.html" title="' + h(tb('Hotel website', 'হোটেলের ওয়েবসাইট')) + '">' + icon('world', 16) + '<span>' + h(tb('Hotel website', 'হোটেলের ওয়েবসাইট')) + '</span></a><button type="button" class="icon-btn" data-a="lang" aria-label="Language"><span class="lang-pill">' + (LANG === 'bn' ? 'EN' : 'বাং') + '</span></button></div></div>' +
     '<div><h1>' + h(tb('Hotel management demo', 'হোটেল ম্যানেজমেন্ট ডেমো')) + '</h1><p class="muted" style="margin:4px 0 0">' + h(tb('Sign in and explore every module with sample data.', 'লগইন করে নমুনা ডেটা দিয়ে সব মডিউল দেখুন।')) + '</p></div>' +
     (err ? '<div class="toast t-red" style="position:static;animation:none">' + icon('alert-triangle', 18) + '<span>' + h(err) + '</span></div>' : '') +
     '<label class="fld"><span>' + t('Username') + '</span><input id="lu" name="u" autocomplete="username" autocapitalize="off" value="admin" required></label>' +
@@ -68,9 +68,6 @@ function showLogin(err) {
     location.hash = first ? first[0] : 'dashboard'; boot();
     try { if (!localStorage.getItem('hms-tour')) setTimeout(() => showTour(0), 350); } catch (e) {}
   });
-}
-function credit() {
-  return '<div class="credit"><div class="cr-1">Designed &amp; developed by</div><div class="cr-2"><a href="https://www.linkedin.com/in/abid-islam-a926ab2b5/" target="_blank" rel="noopener"><i class="sg sg-li">in</i>Abid Islam</a><a href="https://boostnixmedia.com/" target="_blank" rel="noopener"><i class="sg sg-bx">B</i>Boostnix Media</a></div></div>';
 }
 
 /* ---------- notifications ---------- */
@@ -119,6 +116,7 @@ function shell() {
 }
 function boot() {
   if (!ME) { try { const id = +localStorage.getItem('hms-user'); const u = id && get('users', id); if (u && u.active) ME = u; } catch (e) {} }
+  applyTheme();
   if (!ME) { showLogin(); return; }
   shell(); render();
 }

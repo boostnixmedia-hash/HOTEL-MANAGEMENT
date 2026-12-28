@@ -66,7 +66,7 @@ PAGES.dashboard = el => {
     (hk.length ? hk.map(x => '<div class="row between" style="padding:6px 0;border-bottom:1px dashed var(--line)"><span><b>' + t('Room') + ' ' + h(roomNo(x.room_id)) + '</b> · ' + h(x.type) + '<br><small class="muted">' + h(empName(x.employee_id)) + '</small></span>' + badge(x.status === 'in_progress' ? 'In progress' : 'Pending', x.status === 'in_progress' ? 'amber' : 'red') + '</div>').join('') : '<p class="muted">' + h(tb('No open tasks.', 'কোনো কাজ বাকি নেই।')) + '</p>') + '</div></div>' +
     '<div class="card"><div class="c-h"><h3>' + t('Low stock') + '</h3><a href="#inventory">' + t('View all') + '</a></div><div class="c-b">' +
     (low.length ? low.map(i => '<div class="row between" style="padding:6px 0;border-bottom:1px dashed var(--line)"><span>' + h(i.name) + '</span><b class="down">' + i.qty + ' ' + h(i.unit) + '</b></div>').join('') : '<p class="muted">' + h(tb('Stock levels are fine.', 'স্টক ঠিক আছে।')) + '</p>') + '</div></div></div></div>';
-  barChart('chRev', L14.map(dshort), [{ name: tb('Room revenue', 'রুম আয়'), data: L14.map(roomRevOn), color: '#1b3a6b' }, { name: tb('Payments collected', 'আদায়'), data: L14.map(payOn), color: '#b08d57' }]);
+  barChart('chRev', L14.map(dshort), [{ name: tb('Room revenue', 'রুম আয়'), data: L14.map(roomRevOn), color: cssv('--p', '#1b3a6b') }, { name: tb('Payments collected', 'আদায়'), data: L14.map(payOn), color: cssv('--gold', '#b08d57') }]);
   barChart('chOcc', N7.map(d => dshort(d)), [{ name: 'Occupancy', data: N7.map(d => occOn(d) / sell * 100), color: '#2457d6' }], { pct: 1, line: 1 });
 };
 GACT.quickExpense = () => expenseForm(null);
