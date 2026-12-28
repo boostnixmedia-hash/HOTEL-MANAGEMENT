@@ -4,7 +4,7 @@
 function setTheme(th) { document.documentElement.dataset.theme = th; try { localStorage.setItem('hms-theme', th); } catch (e) {} themeLogos(); }
 function themeLogos() { const dark = document.documentElement.dataset.theme === 'dark'; const st = S(); $$('img.themed').forEach(i => i.src = dark ? (st.logo_white || 'img/logo-white.webp') : (st.logo_navy || 'img/logo-black.webp')); }
 GACT.theme = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-GACT.lang = () => { LANG = LANG === 'bn' ? 'en' : 'bn'; try { localStorage.setItem('hms-lang', LANG); } catch (e) {} document.body.className = 'lang-' + LANG; boot(); };
+GACT.lang = () => { LANG = LANG === 'bn' ? 'en' : 'bn'; try { sessionStorage.setItem('hms-lang', LANG); } catch (e) {} document.body.className = 'lang-' + LANG; boot(); };
 GACT.side = () => document.body.classList.toggle('side-open');
 GACT.collapse = () => { document.documentElement.classList.toggle('collapsed'); try { localStorage.setItem('hms-collapsed', document.documentElement.classList.contains('collapsed') ? '1' : '0'); } catch (e) {} };
 GACT.dd = (id, el) => { const d = el.closest('.dd'); const o = d.classList.contains('open'); $$('.dd.open').forEach(x => x.classList.remove('open')); if (!o) d.classList.add('open'); };
@@ -12,7 +12,7 @@ GACT.go = id => go(id);
 GACT.more = () => {
   const items = MODULES.filter(m => can(m[0]));
   modal(tb('All modules', 'সব মডিউল'), '<div class="more-grid">' + items.map(([k, l, ic]) => '<a href="#' + k + '" class="' + (CUR === k ? 'on' : '') + '">' + icon(ic, 24) + '<span>' + h(t(l)) + '</span></a>').join('') + '</div>' +
-    '<div class="more-tools"><button type="button" class="btn" data-a="lang">' + icon('language', 18) + '<span>' + (LANG === 'bn' ? 'English' : 'বাংলা') + '</span></button><button type="button" class="btn" data-a="theme">' + icon('moon', 18) + '<span>' + h(tb('Dark / light', 'ডার্ক / লাইট')) + '</span></button>' +
+    '<div class="more-tools"><button type="button" class="btn" data-a="lang">' + icon('language', 18) + '<span>' + (LANG === 'bn' ? 'English' : 'বাংলা') + '</span></button><a class="btn" href="index.html">' + icon('world', 18) + '<span>' + h(tb('Hotel website', 'হোটেলের ওয়েবসাইট')) + '</span></a><button type="button" class="btn" data-a="theme">' + icon('moon', 18) + '<span>' + h(tb('Dark / light', 'ডার্ক / লাইট')) + '</span></button>' +
     '<button type="button" class="btn" data-a="myProfile">' + icon('key', 18) + '<span>' + h(tb('Profile', 'প্রোফাইল')) + '</span></button><button type="button" class="btn" data-a="logout">' + icon('logout', 18) + '<span>' + h(t('Logout')) + '</span></button></div>', { ok: false, cls: 'more-sheet' });
   $$('.more-grid a').forEach(a => a.addEventListener('click', () => closeModal()));
 };
@@ -52,7 +52,7 @@ function showLogin(err) {
     '<label class="fld"><span>' + t('Username') + '</span><input id="lu" name="u" autocomplete="username" autocapitalize="off" value="admin" required></label>' +
     '<label class="fld"><span>' + t('Password') + '</span><input id="lp" name="p" type="password" autocomplete="current-password" value="admin123" required></label>' +
     '<button class="btn pri" style="height:48px;font-size:15px;width:100%;justify-content:center">' + icon('login', 18) + t('Sign in') + '</button>' +
-    '<div class="demo-pick"><div class="muted dp-h">' + h(tb('Demo logins: tap one to fill the boxes', 'ডেমো লগইন: চাপ দিলে ঘরে বসে যাবে')) + '</div><div class="demo-acc">' + accs.map(([u, p, r, rb, ic], i) => '<button type="button" class="' + (i ? '' : 'on') + '" data-a="demoacc" data-id="' + u + '|' + p + '">' + icon(ic, 18) + '<span><b>' + h(tb(r, rb)) + '</b><small>' + u + ' / ' + p + '</small></span></button>').join('') + '</div></div>' +
+    '<div class="demo-pick"><div class="muted dp-h">' + h(tb('Demo logins: tap one to fill the boxes', 'ডেমো লগইন: চাপ দিলে ঘরে বসে যাবে')) + '</div><div class="demo-acc">' + accs.map(([u, p, r, rb, ic], i) => '<button type="button" class="' + (i ? '' : 'on') + '" data-a="demoacc" data-id="' + u + '|' + p + '">' + icon(ic, 18) + '<span><b>' + h(tb(r, rb)) + '</b><small>' + u + ' / ' + p + '</small></span></button>').join('') + '</div><button type="button" class="dp-reset" data-a="resetDemo">' + icon('refresh', 15) + '<span>' + h(tb('Reset demo (bring back the sample data)', 'ডেমো রিসেট (নমুনা ডেটা ফেরত)')) + '</span></button></div>' +
     '</form></div></div>';
   ACT = { demoacc: id => { const [u, p] = id.split('|'); $('#lu').value = u; $('#lp').value = p; document.querySelectorAll('.demo-acc button').forEach(b => b.classList.toggle('on', b.dataset.id === id)); } };
   $('#loginForm').addEventListener('submit', async e => {
@@ -102,12 +102,13 @@ function shell() {
     '<a href="#dashboard" class="only-m top-logo">' + brandImg('navy', 30, 'blogo themed') + '</a><span class="demo-badge" title="' + h(tb('Sample data. Safe to try anything.', 'নমুনা ডেটা। নির্ভয়ে সব চালিয়ে দেখুন।')) + '">' + h(tb('Demo', 'ডেমো')) + '</span><button class="icon-btn only-d" data-a="collapse" aria-label="Collapse menu">' + icon('menu-2') + '</button>' +
     '<div class="gsearch">' + icon('search', 18) + '<input id="gq" placeholder="' + h(tb('Search guests, bookings, rooms, phone…', 'গেস্ট, বুকিং, রুম, ফোন খুঁজুন…')) + '" autocomplete="off"><kbd>/</kbd><div class="gs-res" id="gsr"></div></div>' +
     '<div class="top-r">' + (canEdit('bookings') ? '<button class="btn pri sm only-d" data-a="newBooking">' + icon('plus', 18) + '<span>' + t('New booking') + '</span></button>' : '') +
+    '<a class="btn ghost sm only-d site-link" href="index.html" title="' + h(tb('Open the hotel website', 'হোটেলের ওয়েবসাইট খুলুন')) + '">' + icon('world', 18) + '<span>' + h(tb('Website', 'ওয়েবসাইট')) + '</span></a>' +
     '<button class="icon-btn" data-a="lang" title="Language"><span class="lang-pill">' + (LANG === 'bn' ? 'EN' : 'বাং') + '</span></button>' +
     '<button class="icon-btn only-d-t" data-a="theme" title="Light / dark"><span class="i-sun">' + icon('sun') + '</span><span class="i-moon">' + icon('moon') + '</span></button>' +
     '<div class="dd"><button class="icon-btn" data-a="dd" aria-label="' + t('Notifications') + '">' + icon('bell') + (notes.length ? '<i class="dot">' + notes.length + '</i>' : '') + '</button><div class="dd-menu notes"><div class="dd-h">' + t('Notifications') + '</div>' +
     (notes.length ? notes.map(([ic, txt, pg, tone]) => '<a href="#' + pg + '"><span class="ni t-' + tone + '">' + icon(ic, 18) + '</span><span>' + h(txt) + '</span></a>').join('') : '<div class="muted" style="padding:10px">' + h(tb('All caught up.', 'সব ঠিক আছে।')) + '</div>') + '</div></div>' +
     '<div class="dd"><button class="user-btn" data-a="dd">' + avatar(ME.name) + '<span class="only-d"><b>' + h(ME.name) + '</b><small>' + h(r ? r.name : '') + '</small></span></button><div class="dd-menu"><div class="dd-h">' + h(ME.name) + '<small>@' + h(ME.username) + '</small></div>' +
-    '<button class="it" data-a="myProfile">' + icon('key', 18) + h(tb('Profile & password', 'প্রোফাইল ও পাসওয়ার্ড')) + '</button>' +
+    '<a class="it" href="index.html">' + icon('world', 18) + h(tb('Hotel website', 'হোটেলের ওয়েবসাইট')) + '</a><button class="it" data-a="myProfile">' + icon('key', 18) + h(tb('Profile & password', 'প্রোফাইল ও পাসওয়ার্ড')) + '</button>' +
     '<button class="it" data-a="resetDemo">' + icon('refresh', 18) + h(tb('Reset demo data', 'ডেমো ডেটা রিসেট')) + '</button>' +
     '<button class="it" data-a="logout">' + icon('logout', 18) + t('Logout') + '</button></div></div></div></header>' +
     '<div class="content" id="view"></div><footer class="foot"><div>© ' + new Date().getFullYear() + ' ' + h(S().hotel_name) + '. ' + h(tb('All rights reserved.', 'সর্বস্বত্ব সংরক্ষিত।')) + '</div></footer></main></div>' +
@@ -129,13 +130,13 @@ function render() {
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === page));
   const v = $('#view'); ACT = {}; CH.length = 0; ro.disconnect();
   if (MOD[page] && !can(page)) { v.innerHTML = '<div class="card empty">' + icon('lock', 40) + '<h3>' + h(tb('You do not have access to this section', 'এই অংশে আপনার অনুমতি নেই')) + '</h3><p>' + h(tb('Ask an administrator to give your role access.', 'অ্যাডমিনকে আপনার রোলে অনুমতি দিতে বলুন।')) + '</p></div>'; return; }
-  try { PAGES[page](v); } catch (err) { console.error(err); v.innerHTML = '<div class="card empty">' + icon('alert-circle', 40) + '<h3>' + h(tb('Sorry, this page could not open', 'দুঃখিত, পেজটি খোলা যায়নি')) + '</h3><p>' + h(tb('Please go back to the dashboard and try again.', 'ড্যাশবোর্ডে ফিরে আবার চেষ্টা করুন।')) + '</p><a class="btn primary" href="#dashboard">' + h(t('Dashboard')) + '</a></div>'; }
+  palFix(); try { PAGES[page](v); } catch (err) { console.error(err); v.innerHTML = '<div class="card empty">' + icon('alert-circle', 40) + '<h3>' + h(tb('Sorry, this page could not open', 'দুঃখিত, পেজটি খোলা যায়নি')) + '</h3><p>' + h(tb('Please go back to the dashboard and try again.', 'ড্যাশবোর্ডে ফিরে আবার চেষ্টা করুন।')) + '</p><a class="btn primary" href="#dashboard">' + h(t('Dashboard')) + '</a></div>'; }
   document.title = t(MOD[page] ? MOD[page][1] : page) + ' · ' + S().hotel_name; themeLogos();
   if (CH.length) { CH.forEach(f => f()); ro.observe(v); }
   window.scrollTo(0, 0);
 }
 function refresh() { const y = window.scrollY; const keepModal = false; shell(); render(); window.scrollTo(0, y); }
-function rerender() { const y = window.scrollY; const v = $('#view'); ACT = {}; CH.length = 0; PAGES[CUR](v); if (CH.length) { CH.forEach(f => f()); ro.observe(v); } window.scrollTo(0, y); }
+function rerender() { const y = window.scrollY; const v = $('#view'); ACT = {}; CH.length = 0; palFix(); PAGES[CUR](v); if (CH.length) { CH.forEach(f => f()); ro.observe(v); } window.scrollTo(0, y); }
 
 /* ---------- global search ---------- */
 function bindSearch() {

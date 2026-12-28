@@ -135,9 +135,9 @@ PAGES.expenses = el => {
   const months = [...Array(6)].map((_, i) => { const d = parseD(S0.month + '-01'); d.setMonth(d.getMonth() - 5 + i); return ymd(d).slice(0, 7); });
   el.innerHTML = head(t('Expenses Management'), h(tb('Track every taka going out, with categories and monthly summary', 'প্রতিটি খরচের হিসাব, ক্যাটাগরি আর মাসিক সারাংশ')), '<input type="month" id="expM" value="' + S0.month + '" style="height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card)">' + (canEdit('expenses') ? btn(t('Add expense'), 'expAdd', 'plus', 'pri') : '')) +
     '<div class="grid g-main mb"><div><div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">' + kpi(tb('This month', 'এই মাস'), money(tot), mx.length + ' ' + tb('entries', 'টি এন্ট্রি'), 'receipt', 'accent') + kpi(tb('Last month', 'গত মাস'), money(prev), prev ? (tot > prev ? '<span class="down">▲ ' + Math.round((tot - prev) / prev * 100) + '%</span>' : '<span class="up">▼ ' + Math.round((prev - tot) / prev * 100) + '%</span>') : '', 'calendar') + kpi(tb('Biggest category', 'সবচেয়ে বেশি'), byC[0] ? h(byC[0].c.name) : '—', byC[0] ? money(byC[0].v) : '', 'chart-pie') + '</div>' +
-    '<div class="card"><div class="c-h"><h3>' + h(tb('Last 6 months', 'গত ৬ মাস')) + '</h3></div><div class="c-b">' + chartBox('chExp', 190) + '</div></div></div>' +
+    '<div class="card"><div class="c-h"><h3>' + h(tb('Monthly spending', 'মাসিক খরচ')) + '</h3></div><div class="c-b">' + chartBox('chExp', 190) + '</div></div></div>' +
     '<div class="card"><div class="c-h"><h3>' + h(tb('By category', 'ক্যাটাগরি অনুযায়ী')) + '</h3><button class="lnk" data-a="expCats">' + h(tb('Manage categories', 'ক্যাটাগরি ঠিক করুন')) + '</button></div><div class="c-b bars">' + (byC.length ? byC.map(x => '<div class="br"><span>' + h(x.c.name) + '</span><div class="bt"><i style="width:' + (x.v / byC[0].v * 100) + '%"></i></div><b class="r num">' + money(x.v) + '</b></div>').join('') : '<p class="muted">' + t('No records found') + '</p>') + '</div></div></div>';
-  barChart('chExp', months.map(m => MON[+m.slice(5) - 1]), [{ name: 'Expenses', data: months.map(m => sum(where('expenses', x => x.date.slice(0, 7) === m), x => x.amount)), color: '#c8312f' }]);
+  { const ev = months.map(m => sum(where('expenses', x => x.date.slice(0, 7) === m), x => x.amount)); let f0 = ev.findIndex(v => v > 0); if (f0 < 0) f0 = 0; f0 = Math.min(f0, months.length - 2); barChart('chExp', months.slice(f0).map(m => MON[+m.slice(5) - 1]), [{ name: 'Expenses', data: ev.slice(f0), color: cssv('--p') }]); }
   $('#expM').addEventListener('change', e => { S0.month = e.target.value || today().slice(0, 7); rerender(); });
   ACT.expAdd = () => expenseForm(null);
   ACT.expCats = () => {
@@ -229,6 +229,28 @@ PAGES.doc = el => {
         (rows.length ? rows.map((r, k) => '<tr><td>' + (k + 1) + '</td><td>' + h(r.i.name) + '</td><td style="text-align:right">' + r.i.qty + ' ' + h(r.i.unit) + '</td><td style="text-align:right"><b>' + r.q + ' ' + h(r.i.unit) + '</b></td><td style="text-align:right">' + money(r.i.cost) + '</td><td style="text-align:right">' + money(r.a) + '</td></tr>').join('') : '<tr><td colspan="6">' + h(tb('No stock items are linked to this supplier yet.', 'এই সাপ্লায়ারের সাথে কোনো স্টক আইটেম যুক্ত নেই।')) + '</td></tr>') + '</tbody></table>' +
         '<table class="tot" style="width:330px;margin-left:auto;margin-top:10px"><tr class="g"><td>' + h(tb('Order total', 'মোট')) + '</td><td style="text-align:right">' + money(tot) + '</td></tr></table>' +
         '<p style="font-size:13px;margin:12px 0 0"><b>' + h(tb('In words', 'কথায়')) + ':</b> ' + h(amountWords(tot)) + '</p><p style="font-size:12.5px;color:#555">' + h(tb('Please send the items with a delivery challan and bill quoting this PO number.', 'এই পিও নম্বর উল্লেখ করে চালান ও বিলসহ মাল পাঠান।')) + '</p>' + sigs(tb('Prepared by', 'প্রস্তুতকারী'), tb('Approved by', 'অনুমোদনকারী')); }
+  } else if (kind === 'list') {
+    const P = PRINT_LIST; if (!P) { location.hash = 'dashboard'; return; }
+    back = [P.back, t('Back')]; title = P.title;
+    const strip = v => String(v).replace(/<br\s*\/?>/g, ' · ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+    const cell = (c, r) => c.pr ? c.pr(r) : h(strip(c.r ? c.r(r) : r[c.k] ?? ''));
+    const tots = P.cols.map(c => c.tot ? c.tot(P.rows) : null);
+    body = invHeader(P.title.toUpperCase(), P.rows.length + ' ' + tb('records', 'টি রেকর্ড'), today()) + (P.sub ? '<p style="margin:10px 0 0;font-size:12.5px;color:#555">' + h(P.sub) + '</p>' : '') +
+      '<table class="plist"><thead><tr><th>#</th>' + P.cols.map(c => '<th' + (c.num ? ' style="text-align:right"' : '') + '>' + h(t(c.l)) + '</th>').join('') + '</tr></thead><tbody>' +
+      P.rows.map((r, k) => '<tr><td>' + (k + 1) + '</td>' + P.cols.map(c => '<td' + (c.num ? ' style="text-align:right;white-space:nowrap"' : '') + '>' + cell(c, r) + '</td>').join('') + '</tr>').join('') + '</tbody>' +
+      (tots.some(v => v != null) ? '<tfoot><tr><td></td>' + P.cols.map((c, i) => '<td' + (c.num ? ' style="text-align:right;white-space:nowrap"' : '') + '><b>' + (tots[i] != null ? tots[i] : i === 0 ? h(tb('Total', 'মোট')) : '') + '</b></td>').join('') + '</tr></tfoot>' : '') + '</table>' +
+      sigs(tb('Prepared by', 'প্রস্তুতকারী'), tb('Checked by', 'যাচাইকারী'));
+  } else if (kind === 'stmt') {
+    ok = can('suppliers'); const sp = get('suppliers', id); if (!sp) ok = false;
+    if (ok) { const l = supLedger(sp); back = ['suppliers', t('Back')]; title = tb('Supplier statement', 'সাপ্লায়ার স্টেটমেন্ট');
+      body = invHeader(tb('SUPPLIER STATEMENT', 'সাপ্লায়ার স্টেটমেন্ট'), 'ST-' + today().replace(/-/g, '').slice(2) + '-' + String(sp.id).padStart(2, '0'), today()) +
+        '<div class="meta"><div><small>' + h(tb('Supplier', 'সাপ্লায়ার')) + '</small><b>' + h(sp.name) + '</b><br>' + h(sp.contact_person || '') + '<br>' + h(sp.phone || '') + '<br>' + h(sp.address || '') + '</div><div style="text-align:right"><small>' + h(tb('Summary', 'সারাংশ')) + '</small>' +
+        h(tb('Opening due', 'শুরুর বাকি')) + ': <b>' + money(l.opening) + '</b><br>' + h(tb('Purchases', 'কেনা')) + ': <b>' + money(l.purchases) + '</b><br>' + h(tb('Paid', 'পরিশোধ')) + ': <b>' + money(l.paid) + '</b><br>' + h(tb('Balance due', 'বাকি')) + ': <b>' + money(l.due) + '</b></div></div>' +
+        '<table><thead><tr><th>' + h(t('Date')) + '</th><th>' + h(tb('Details', 'বিবরণ')) + '</th><th style="text-align:right">' + h(tb('Bill', 'বিল')) + '</th><th style="text-align:right">' + h(tb('Paid', 'পরিশোধ')) + '</th><th style="text-align:right">' + h(tb('Balance', 'ব্যালেন্স')) + '</th></tr></thead><tbody>' +
+        '<tr><td></td><td><i>' + h(tb('Opening balance', 'শুরুর ব্যালেন্স')) + '</i></td><td></td><td></td><td style="text-align:right">' + money(l.opening) + '</td></tr>' +
+        l.rows.map(r => '<tr><td>' + dfmt(r.date) + '</td><td>' + h(r.d) + '</td><td style="text-align:right">' + (r.dr ? money(r.dr) : '') + '</td><td style="text-align:right">' + (r.cr ? money(r.cr) : '') + '</td><td style="text-align:right">' + money(r.bal) + '</td></tr>').join('') + '</tbody></table>' +
+        '<table class="tot" style="width:330px;margin-left:auto;margin-top:10px"><tr class="g"><td>' + h(tb('Balance due', 'বাকি')) + '</td><td style="text-align:right">' + money(l.due) + '</td></tr></table>' +
+        '<p style="font-size:13px;margin:12px 0 0"><b>' + h(tb('In words', 'কথায়')) + ':</b> ' + h(amountWords(Math.max(0, l.due))) + '</p>' + sigs(tb('Accounts', 'হিসাব বিভাগ'), tb('Supplier', 'সাপ্লায়ার')); }
   } else ok = false;
   if (!ok) { el.innerHTML = '<div class="card empty">' + icon('lock', 40) + '<h3>' + h(tb('This document is not available for your role', 'আপনার রোলে এই ডকুমেন্ট দেখা যাবে না')) + '</h3></div>'; return; }
   setPage(size);

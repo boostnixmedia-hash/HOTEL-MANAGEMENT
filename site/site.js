@@ -47,7 +47,7 @@ function page() {
   const sec = (id, title, sub, body) => '<section id="' + id + '"><div class="wrap"><div class="sec-h"><h2>' + title + '</h2>' + (sub ? '<p>' + h(sub) + '</p>' : '') + '</div>' + body + '</div></section>';
   return '<header class="hdr" id="hdr"><div class="wrap"><a href="#top" class="logo" aria-label="' + h(st.hotel_name) + '"><img src="' + logoSrc('navy') + '" alt="' + h(st.hotel_name) + '" width="128" height="42"></a>' +
     '<nav><a href="#rooms">' + tb('Rooms', 'রুম') + '</a><a href="#dining">' + tb('Dining', 'রেস্টুরেন্ট') + '</a><a href="#amenities">' + tb('Amenities', 'সুবিধা') + '</a><a href="#gallery">' + tb('Gallery', 'ছবি') + '</a><a href="#location">' + tb('Contact', 'যোগাযোগ') + '</a></nav>' +
-    '<div class="tools"><button class="pill" data-a="lang" aria-label="Language">' + icon('world', 15) + (LANG === 'bn' ? 'English' : 'বাংলা') + '</button><a class="pill dark" href="staff.html" rel="nofollow">' + icon('lock', 15) + '<span>Staff Login</span></a></div></div></header>' +
+    '<div class="tools"><button class="pill mybk" data-a="myBk">' + icon('ticket', 15) + '<span>' + tb('My booking', 'আমার বুকিং') + '</span></button>' + langMenu() + '<a class="pill dark" href="staff.html" rel="nofollow">' + icon('lock', 15) + '<span>Staff Login</span></a></div></div></header>' +
     '<main id="top"><div class="tbar"><div class="wrap"><div><div class="crumbs">' + tb('Home', 'হোম') + ' ' + icon('chevron-right', 12) + ' ' + h(tb('Bangladesh', 'বাংলাদেশ')) + ' ' + icon('chevron-right', 12) + ' ' + h(city) + ' ' + icon('chevron-right', 12) + ' <b>' + h(st.hotel_name) + '</b></div>' +
     '<h1>' + h(st.hotel_name) + ', ' + h(city) + ' ' + star + '</h1></div></div></div>' +
     '<div class="wrap" style="padding:0"><div class="collage"><div class="big"><img src="img/login.webp" alt="' + h(st.hotel_name) + '" fetchpriority="high"><a class="btn btn-line-w gbtn" href="#gallery">' + icon('photo', 16) + tb('See the gallery', 'সব ছবি দেখুন') + '</a></div>' +
@@ -93,6 +93,7 @@ function page() {
     sec('faq', tb('Frequently asked questions', 'সাধারণ প্রশ্ন'), '', '<div class="card faq">' + faq.map(([q, a]) => '<details><summary>' + h(q) + icon('plus', 18) + '</summary><p>' + h(a) + '</p></details>').join('') + '</div>') +
     '</main><footer class="foot"><div class="wrap"><img src="' + logoSrc('white') + '" alt="' + h(st.hotel_name) + '" width="128" height="42" loading="lazy"><nav><a href="#rooms">' + tb('Rooms', 'রুম') + '</a><a href="#menu">' + tb('Menu', 'মেনু') + '</a><a href="#location">' + tb('Contact', 'যোগাযোগ') + '</a><a href="#faq">' + tb('FAQ', 'প্রশ্ন') + '</a><a href="staff.html">Staff Login</a></nav>' +
     '<div class="cp">© ' + new Date().getFullYear() + ' ' + h(st.hotel_name) + '. ' + tb('All rights reserved.', 'সর্বস্বত্ব সংরক্ষিত।') + '</div></div></footer>' +
+    '<div class="fab"><a href="#" data-a="contactFab" data-id="wa" aria-label="WhatsApp">' + icon('whatsapp', 22) + '</a><a href="#" data-a="contactFab" data-id="call" aria-label="' + tb('Call the hotel', 'হোটেলে কল') + '">' + icon('phone', 20) + '</a></div>' +
     '<div class="mbar"><div><small>' + tb('Rooms from', 'রুম শুরু') + '</small><b>' + money(minRate) + '</b> <small style="display:inline">/ ' + tb('night', 'রাত') + '</small></div><a class="btn btn-dark" href="#top" data-a="toTop">' + tb('Book now', 'বুক করুন') + '</a></div>';
 }
 
@@ -110,20 +111,34 @@ function menuItems() {
 }
 function renderRooms() {
   const n = stayNights();
-  document.getElementById('stayLine').textContent = tb(dfmt(Q.ci) + ' to ' + dfmt(Q.co) + ' · ' + n + ' night' + (n > 1 ? 's' : '') + ' · ' + Q.g + ' guest' + (Q.g > 1 ? 's' : ''), dfmt(Q.ci) + ' থেকে ' + dfmt(Q.co) + ' · ' + n + ' রাত · ' + Q.g + ' জন');
+  document.getElementById('stayLine').textContent = tb('{1} to {2} · {3} nights · {4} guests', '{1} থেকে {2} · {3} রাত · {4} জন').replace('{1}', dfmt(Q.ci)).replace('{2}', dfmt(Q.co)).replace('{3}', n).replace('{4}', Q.g);
   document.getElementById('roomList').innerHTML = sellTypes().map(tp => {
     const q = quote(tp.id), free = freeOf(tp.id).length, cap = +tp.adults + +tp.children, fits = Q.g <= cap;
     const av = !fits ? '<div class="avail no">' + tb('Up to ' + cap + ' guests', 'সর্বোচ্চ ' + cap + ' জন') + '</div>' : free === 0 ? '<div class="avail no">' + tb('Sold out for these dates', 'এই তারিখে খালি নেই') + '</div>' : free <= 2 ? '<div class="avail low">' + tb('Only ' + free + ' left', 'আর মাত্র ' + free + 'টি') + '</div>' : '<div class="avail ok">' + tb('Available', 'খালি আছে') + '</div>';
-    return '<article class="room"><div class="ph"><img src="' + h(tp.photo) + '" alt="" loading="lazy" width="720" height="480"><span class="tag">' + h(tp.size) + '</span><h3>' + h(tp.name) + '</h3></div><div class="bd">' +
+    return '<article class="room"><div class="ph"><img src="' + h(tp.photo) + '" alt="" loading="lazy" width="720" height="480"><span class="tag">' + h(tp.size) + '</span><h3>' + h(tp.name) + '</h3></div><div class="bd"><div class="rn">' + h(tp.name) + '</div>' +
       '<div class="meta"><span>' + icon('bed', 16) + h(tp.beds) + '</span><span>' + icon('users', 16) + tb('Up to ' + tp.adults + ' adults', 'সর্বোচ্চ ' + tp.adults + ' জন বড়') + '</span></div>' +
       (tp.description ? '<p>' + h(tp.description) + '</p>' : '') +
-      '<ul>' + String(tp.amenities || '').split(',').slice(0, 4).map(a => '<li>' + h(a.trim()) + '</li>').join('') + '</ul>' +
-      '<div class="ft"><div class="price"><small>' + tb('From', 'শুরু') + '</small> <b>' + money(q.rate) + '</b> <small>/ ' + tb('night', 'রাত') + '</small>' + av + '</div></div>' +
-      '<button class="btn btn-dark bk" data-a="book" data-id="' + tp.id + '"' + (free && fits ? '' : ' disabled') + '>' + tb('Book room', 'রুম বুক করুন') + '</button></div></article>';
+      '<ul>' + String(tp.amenities || '').split(',').slice(0, 3).map(a => '<li>' + h(a.trim()) + '</li>').join('') + '</ul>' +
+      '<div class="ft"><div class="price"><b>' + money(q.rate) + '</b> <small>/ ' + tb('night', 'রাত') + '</small><span class="tot">' + tb('{1} total for {2} nights', '{2} রাতে মোট {1}').replace('{1}', money(q.total)).replace('{2}', q.n) + '</span>' + av + '</div>' +
+      '<button class="btn btn-dark bk" data-a="book" data-id="' + tp.id + '"' + (free && fits ? '' : ' disabled') + '>' + tb('Book room', 'রুম বুক করুন') + '</button></div></div></article>';
   }).join('');
 }
 
 let SHEET = null;
+function myBookingSheet() {
+  openSheet('<div class="sheet-h"><h3>' + tb('My booking', 'আমার বুকিং') + '</h3><button class="x" data-a="close" aria-label="Close">' + icon('x', 20) + '</button></div>' +
+    '<form class="sheet-b" id="mbForm" novalidate><p style="color:var(--mut);margin:0 0 12px">' + tb('Enter your booking number and mobile number to see your booking.', 'বুকিং দেখতে বুকিং নম্বর আর মোবাইল নম্বর দিন।') + '</p><div class="grid2"><label class="fld"><span>' + tb('Booking number', 'বুকিং নম্বর') + '</span><input name="code" placeholder="BK00456" autocapitalize="characters"></label><label class="fld"><span>' + tb('Mobile number', 'মোবাইল নম্বর') + '</span><input name="phone" inputmode="tel"></label></div><div id="mbRes"></div></form>' +
+    '<div class="sheet-f"><button class="btn btn-dark" data-a="mbFind" style="width:100%">' + tb('Find my booking', 'বুকিং খুঁজুন') + '</button></div>');
+}
+function mbFind() {
+  const f = document.getElementById('mbForm'); const code = f.code.value.trim().toUpperCase(), ph = f.phone.value.replace(/\D/g, '');
+  const b = all('bookings').find(x => x.code === code); const g = b && get('guests', b.guest_id);
+  const out = document.getElementById('mbRes');
+  if (!b || !g || String(g.phone).replace(/\D/g, '').slice(-8) !== ph.slice(-8) || ph.length < 8) { out.innerHTML = '<p class="err-t">' + tb('No booking found with these details.', 'এই তথ্যে কোনো বুকিং পাওয়া যায়নি।') + '</p>'; return; }
+  const st = { pending: tb('Waiting for the hotel to confirm', 'হোটেলের নিশ্চিত করার অপেক্ষায়'), confirmed: tb('Confirmed', 'নিশ্চিত'), checked_in: tb('Checked in', 'চেক-ইন হয়েছে'), checked_out: tb('Stay completed', 'থাকা শেষ'), cancelled: tb('Cancelled', 'বাতিল'), no_show: tb('Cancelled', 'বাতিল') }[b.status] || b.status;
+  const tp = get('room_types', (get('rooms', b.room_id) || {}).type_id) || {};
+  out.innerHTML = '<div class="bill" style="margin-top:14px"><div><span>' + tb('Booking number', 'বুকিং নম্বর') + '</span><b>' + h(b.code) + '</b></div><div><span>' + tb('Status', 'অবস্থা') + '</span><b>' + h(st) + '</b></div><div><span>' + tb('Room', 'রুম') + '</span><b>' + h(tp.name || '') + '</b></div><div><span>' + tb('Check-in', 'চেক-ইন') + '</span><b>' + dfmt(b.check_in) + '</b></div><div><span>' + tb('Check-out', 'চেক-আউট') + '</span><b>' + dfmt(b.check_out) + '</b></div></div><p class="note">' + icon('phone', 16) + '<span>' + tb('To change or cancel, call ', 'বদলাতে বা বাতিল করতে ফোন করুন ') + h(S().phone) + '</span></p>';
+}
 function closeSheet(fromPop) { if (!SHEET) return; SHEET.remove(); SHEET = null; document.body.style.overflow = ''; if (!fromPop && history.state && history.state.sheet) history.back(); }
 function openSheet(html) {
   closeSheet(true);
@@ -178,28 +193,46 @@ function confirmBooking(typeId) {
   renderRooms();
 }
 
+/* visitor tracking (demo: kept in this browser only, no personal details) */
+function trk(kind, key) { try { const V = JSON.parse(localStorage.getItem('hms-visits') || '{}'); V[kind] = V[kind] || {}; V[kind][key] = (V[kind][key] || 0) + 1; localStorage.setItem('hms-visits', JSON.stringify(V)); } catch (e) {} }
+function trkOnce(kind, key) { try { const f = 'trk-' + kind + '-' + key; if (sessionStorage.getItem(f)) return; sessionStorage.setItem(f, 1); } catch (e) {} trk(kind, key); }
+const LANGS = [['en', 'English'], ['bn', 'বাংলা'], ['ar', 'العربية'], ['hi', 'हिन्दी'], ['zh', '中文'], ['ja', '日本語']];
+if (!LANGS.some(l => l[0] === LANG)) LANG = 'en';
+function langMenu() { return '<details class="lmenu"><summary class="pill" aria-label="Language">' + icon('world', 15) + h(LANGS.find(l => l[0] === LANG)[1]) + '</summary><div class="lm">' + LANGS.map(([c, n]) => '<button data-a="setLang" data-id="' + c + '" lang="' + c + '" class="' + (c === LANG ? 'on' : '') + '">' + h(n) + '</button>').join('') + '</div></details>'; }
+function setLang(c) {
+  LANG = c; try { sessionStorage.setItem('hms-lang', c); } catch (x) {}
+  if (['ar', 'hi', 'zh', 'ja'].includes(c) && !(window.XL && XL[c])) { const sc = document.createElement('script'); sc.src = 'site/lang/' + c + '.js?v=' + VERSION; sc.onload = boot; sc.onerror = () => { LANG = 'en'; boot(); }; document.head.appendChild(sc); return; }
+  boot();
+}
+/* English visitors get the booking steps in Bangla (owner's choice); every other language keeps its own */
+function bookLang(fn) { return function () { const L0 = LANG; if (LANG === 'en') LANG = 'bn'; try { return fn.apply(this, arguments); } finally { LANG = L0; } }; }
 function boot() {
-  document.body.className = 'lang-' + LANG; document.documentElement.lang = LANG === 'bn' ? 'bn' : 'en';
+  trkOnce('funnel', 'home'); trkOnce('visits', today());
+  if (['ar', 'hi', 'zh', 'ja'].includes(LANG) && !(window.XL && XL[LANG])) { setLang(LANG); return; }
+  document.body.className = 'lang-' + LANG; document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
   document.getElementById('site').innerHTML = page(); renderRooms();
   const ids = [...document.querySelectorAll('#tabs a')].map(a => a.getAttribute('href').slice(1));
-  const onS = () => { let cur = ids[0]; for (const id of ids) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < 200) cur = id; } document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur)); };
+  const onS = () => { let cur = ids[0]; for (const id of ids) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < 200) cur = id; } if (scrollY > 50) { trkOnce('views', cur); if (cur === 'rooms') trkOnce('funnel', 'room'); } document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur)); };
   window.onscroll = onS; onS();
   document.getElementById('bbar').addEventListener('submit', e => {
     e.preventDefault(); const ci = document.getElementById('qci').value, co = document.getElementById('qco').value;
     if (!ci || !co || ci < today()) { toastS(tb('Please choose a check-in date from today', 'আজ বা পরের কোনো চেক-ইন তারিখ দিন')); return; }
     if (co <= ci) { toastS(tb('Check-out must be after check-in', 'চেক-আউট চেক-ইনের পরে হতে হবে')); return; }
     if (diffDays(ci, co) > 30) { toastS(tb('Online booking is up to 30 nights. Please call us for longer stays.', 'অনলাইনে সর্বোচ্চ ৩০ রাত। বেশি হলে ফোন করুন।')); return; }
-    Q.ci = ci; Q.co = co; Q.g = +document.getElementById('qg').value; renderRooms();
+    Q.ci = ci; Q.co = co; Q.g = +document.getElementById('qg').value; renderRooms(); trkOnce('funnel', 'dates'); trkOnce('funnel', 'room'); trk('clicks', 'Search dates');
     document.getElementById('rooms').scrollIntoView({ behavior: 'smooth' });
   });
   document.getElementById('qci').addEventListener('change', e => { const co = document.getElementById('qco'); co.min = addDays(e.target.value, 1); if (co.value <= e.target.value) co.value = addDays(e.target.value, 1); });
 }
 document.addEventListener('click', e => {
+  const ln = e.target.closest('a[href]'); if (ln) { const tx = (ln.textContent || '').trim().slice(0, 30); const hr = ln.getAttribute('href'); trk('clicks', hr === 'staff.html' ? 'Staff Login' : hr.startsWith('#') ? 'Menu: ' + hr.slice(1) : tx || hr); }
   const a = e.target.closest('[data-a]'); if (!a) return; const k = a.dataset.a;
-  if (k === 'lang') { LANG = LANG === 'bn' ? 'en' : 'bn'; try { localStorage.setItem('hms-lang', LANG); } catch (x) {} boot(); }
+  if (k === 'myBk') { trk('clicks', 'My booking'); bookLang(myBookingSheet)(); }
+  else if (k === 'mbFind') { e.preventDefault(); bookLang(mbFind)(); }
+  else if (k === 'setLang') { a.closest('details').open = false; setLang(a.dataset.id); }
   else if (k === 'mcat') { MENU_CAT = +a.dataset.id; document.querySelectorAll('.mtabs button').forEach(b => { const on = +b.dataset.id === MENU_CAT; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); document.getElementById('mlist').innerHTML = menuItems(); }
-  else if (k === 'book') bookSheet(+a.dataset.id);
-  else if (k === 'confirm') confirmBooking(+a.dataset.id);
+  else if (k === 'book') { trkOnce('funnel', 'room'); trkOnce('funnel', 'form'); trk('roomBook', a.dataset.id); trk('clicks', 'Book room'); bookLang(bookSheet)(+a.dataset.id); }
+  else if (k === 'confirm') { bookLang(confirmBooking)(+a.dataset.id); if (document.querySelector('.sheet .done')) { trk('funnel', 'booked'); trk('clicks', 'Confirm booking'); try { ['home', 'room', 'dates', 'form'].forEach(x => sessionStorage.removeItem('trk-funnel-' + x)); } catch (x) {} } }
   else if (k === 'close') closeSheet();
   else if (k === 'print') window.print();
   else if (k === 'toTop') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => { const i = document.getElementById('qci'); if (i) i.focus({ preventScroll: true }); }, 500); }
@@ -208,3 +241,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet()
 const SITE_HASH = ['', '#top', '#overview', '#rooms', '#facts', '#amenities', '#dining', '#menu', '#gallery', '#nearby', '#location', '#faq', '#contact'];
 if (!SITE_HASH.includes(location.hash)) location.replace('staff.html' + location.hash);
 document.addEventListener('DOMContentLoaded', () => { loadDB(); document.title = S().hotel_name + ' · ' + tb('Hotel in ' + placeLine(), placeLine() + '-এ হোটেল'); boot(); });
+
+/* WhatsApp / Call buttons. The sample number (ending 000000) is not real, so we explain instead of dialling a stranger. */
+GACT.contactFab = kind => { const ph = (S().phone || '').replace(/[^0-9+]/g, ''); trk('click', kind === 'wa' ? 'WhatsApp' : 'Call');
+  if (!ph || /0{6}$/.test(ph)) { toastS(tb('Demo number. In the real website this button opens ' + (kind === 'wa' ? 'WhatsApp chat' : 'a phone call') + ' with the hotel.', 'এটা ডেমো নম্বর। আসল ওয়েবসাইটে এই বোতাম চাপলে হোটেলের সাথে ' + (kind === 'wa' ? 'WhatsApp চ্যাট' : 'ফোন কল') + ' খুলবে।')); return; }
+  location.href = kind === 'wa' ? 'https://wa.me/' + ph.replace(/^\+/, '') : 'tel:' + ph; };
+window.addEventListener('offline', () => toastS(tb('No internet right now. Check your Wi-Fi or mobile data, then try again.', 'এখন ইন্টারনেট নেই। Wi-Fi বা মোবাইল ডেটা চালু করে আবার চেষ্টা করুন।')));
+window.addEventListener('online', () => toastS(tb('You are back online.', 'ইন্টারনেট ফিরে এসেছে।')));

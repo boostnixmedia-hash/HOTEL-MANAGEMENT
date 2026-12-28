@@ -1,6 +1,6 @@
 /* Hotel Management System - demo core: helpers, data store, auth, layout, UI kit */
 'use strict';
-const VERSION = '1.3.3';
+const VERSION = '1.4.0';
 const PAGES = {};
 let CUR = 'dashboard';
 const $ = (s, el = document) => el.querySelector(s);
@@ -29,7 +29,7 @@ const round2 = n => Math.round((+n || 0) * 100) / 100;
 
 /* ---------- language ---------- */
 let LANG = 'en';
-try { LANG = localStorage.getItem('hms-lang') || 'en'; } catch (e) {}
+try { LANG = sessionStorage.getItem('hms-lang') || 'en'; } catch (e) {} /* every new visit starts in English */
 const BN = {
   'Dashboard': 'ড্যাশবোর্ড', 'Room Management': 'রুম ম্যানেজমেন্ট', 'Room Categories': 'রুম ক্যাটাগরি', 'Booking & Reservation': 'বুকিং ও রিজার্ভেশন', 'Guest Management': 'গেস্ট ম্যানেজমেন্ট',
   'Check-in / Check-out': 'চেক-ইন / চেক-আউট', 'Billing & Invoice': 'বিল ও ইনভয়েস', 'Payment Management': 'পেমেন্ট ম্যানেজমেন্ট', 'Restaurant Management': 'রেস্টুরেন্ট ম্যানেজমেন্ট', 'Housekeeping': 'হাউসকিপিং',
@@ -50,7 +50,12 @@ const BN = {
   'Extend stay': 'সময় বাড়ান', 'Late check-out': 'লেট চেক-আউট', 'Overview': 'সারসংক্ষেপ', 'Notifications': 'নোটিফিকেশন', 'More': 'আরও', 'Booking': 'বুকিং', 'Restaurant': 'রেস্টুরেন্ট', 'Check-in': 'চেক-ইন', 'Check-out': 'চেক-আউট',
 };
 const t = s => LANG === 'bn' ? (BN[s] || s) : s;
-const tb = (en, bn) => LANG === 'bn' ? bn : en;
+const tb = (en, bn) => LANG === 'bn' ? bn : LANG === 'en' ? en : xlate(en);
+function xlate(en) {
+  const d = (window.XL || {})[LANG]; if (!d) return en; if (d[en] != null) return d[en];
+  for (const k in d) { if (k.indexOf('{1}') < 0) continue; const re = d['\u0000re' + k] || (d['\u0000re' + k] = new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\d)\}/g, '(.+?)') + '$')); const m = en.match(re); if (m) return d[k].replace(/\{(\d)\}/g, (x, i) => m[+i]); }
+  return en;
+}
 const nightsTxt = n => n + ' ' + (LANG === 'bn' ? 'রাত' : n === 1 ? 'night' : 'nights');
 
 /* ---------- data store (browser storage, demo only) ---------- */
@@ -254,6 +259,8 @@ function fields(defs, v = {}) {
     if (type === 'check') return '<label class="fld chk c-' + col + '"><input type="checkbox" name="' + n + '"' + (val ? ' checked' : '') + '><span>' + h(t(l)) + '</span></label>';
     if (type === 'hidden') return '<input type="hidden" name="' + n + '" value="' + h(val) + '">';
     if (type === 'html') return '<div class="c-' + col + '">' + l + '</div>';
+    if (type === 'photo') { const cur = val || (o.opts && o.opts[0] && o.opts[0][0]) || '';
+      return '<div class="fld c-full photo-f"><span>' + h(t(l)) + '</span><div class="pf"><img class="pf-prev" src="' + h(A(cur)) + '" alt=""><div class="pf-r"><label class="btn sm">' + icon('upload', 16) + '<span>' + h(tb('Upload photo', 'ছবি আপলোড')) + '</span><input type="file" accept="image/*" hidden data-photo="' + n + '"></label><small class="muted">' + h(tb('Or pick one of the hotel photos:', 'অথবা হোটেলের একটি ছবি বেছে নিন:')) + '</small><div class="pf-th">' + (o.opts || []).map(([v, lb]) => '<button type="button" class="' + (v === cur ? 'on' : '') + '" data-pick="' + n + '" data-v="' + h(v) + '" title="' + h(lb) + '"><img src="' + h(A(v)) + '" alt="' + h(lb) + '" loading="lazy"></button>').join('') + '</div></div></div><input type="hidden" name="' + n + '" value="' + h(cur) + '"></div>'; }
     let inp;
     if (type === 'select') inp = '<select name="' + n + '" id="f-' + n + '"' + req + '>' + opts(o.opts || [], val, o.req ? false : (o.blank ?? true)) + '</select>';
     else if (type === 'textarea') inp = '<textarea name="' + n + '" id="f-' + n + '" rows="' + (o.rows || 3) + '"' + req + ph + '>' + h(val) + '</textarea>';
@@ -264,8 +271,9 @@ function fields(defs, v = {}) {
 /* table: cols [{l, k, r(row), cls, num}] */
 function table(cols, rows, opt = {}) {
   if (!rows.length) return '<div class="empty">' + icon(opt.emptyIcon || 'inbox', 36) + '<p>' + h(opt.empty || t('No records found')) + '</p>' + (opt.emptyAct || '') + '</div>';
-  return '<div class="tw"><table class="tbl stack"><thead><tr>' + cols.map(c => '<th class="' + (c.num ? 'r' : '') + '">' + h(t(c.l)) + '</th>').join('') + '</tr></thead><tbody>' +
-    rows.map(r => '<tr' + (opt.rowAttr ? opt.rowAttr(r) : '') + '>' + cols.map((c, i) => '<td data-l="' + h(t(c.l)) + '" class="' + (c.num ? 'r num' : '') + (c.cls ? ' ' + c.cls : '') + ((c.mh || (i >= 3 && !c.num && c.cls !== 'acts' && !c.m)) ? ' mh' : '') + '">' + (c.r ? c.r(r) : h(r[c.k] ?? '—')) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  const so = opt.sort; const th = (c, i) => so && i < so.n ? '<th class="' + (c.num ? 'r ' : '') + 'sortable' + (so.i === i ? ' on' : '') + '"><button data-a="' + so.act + '" data-id="' + i + '">' + h(t(c.l)) + '<i>' + (so.i === i ? (so.d > 0 ? '▲' : '▼') : '↕') + '</i></button></th>' : '<th class="' + (c.num ? 'r' : '') + '">' + h(t(c.l)) + '</th>';
+  return '<div class="tw"><table class="tbl stack"><thead><tr>' + cols.map(th).join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr' + (opt.rowAttr ? opt.rowAttr(r) : '') + '>' + cols.map((c, i) => '<td data-l="' + h(t(c.l)) + '" class="' + (c.num ? 'r num' : '') + (c.cls ? ' ' + c.cls : '') + ((c.mh || (i >= 3 && !c.num && c.cls !== 'acts' && !c.m)) ? ' mh' : '') + '">' + (c.r ? c.r(r) : h(r[c.k] ?? '—')) + '</td>').join('') + '</tr>').join('') + '</tbody>' + (opt.foot ? '<tfoot>' + opt.foot + '</tfoot>' : '') + '</table></div>';
 }
 function pager(total, page, per, act) {
   const pages = Math.ceil(total / per); if (pages <= 1) return '';
@@ -331,5 +339,12 @@ function donut(items, size = 150) {
     s += '<path d="M' + (c + r * Math.cos(a)) + ' ' + (c + r * Math.sin(a)) + ' A' + r + ' ' + r + ' 0 ' + big + ' 1 ' + (c + r * Math.cos(a2)) + ' ' + (c + r * Math.sin(a2)) + '" stroke="' + it.c + '" stroke-width="20" fill="none"><title>' + h(it.l + ': ' + it.v) + '</title></path>'; a += ang; }
   return '<div class="donut"><svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' + s + '</svg><ul>' + items.map(i => '<li><i style="background:' + i.c + '"></i><span>' + h(i.l) + '</span><b>' + (i.fmt || i.v) + '</b></li>').join('') + '</ul></div>';
 }
-const PAL = ['#111111', '#2457d6', '#1f8a4c', '#d9a400', '#c8312f', '#7048e8', '#0e8a8a', '#a0522d'];
+const PAL = [];
+function palFix() { const d = document.documentElement.dataset.theme === 'dark'; PAL.splice(0, PAL.length, ...(d ? ['#f2f2f2', '#b5b5b5', '#8a8a8a', '#6a6a6a', '#d6d6d6', '#9e9e9e', '#555555', '#c4c4c4'] : ['#141414', '#4d4d4d', '#808080', '#b0b0b0', '#2e2e2e', '#666666', '#999999', '#cccccc'])); }
+palFix();;
 const ro = new ResizeObserver(() => { clearTimeout(ro.t); ro.t = setTimeout(() => CH.forEach(f => f()), 80); });
+
+/* photo field: pick a hotel photo or upload one (shrunk to 1200px so it fits in the browser's storage) */
+document.addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; const f = b.closest('.photo-f'); f.querySelector('input[type=hidden]').value = b.dataset.v; f.querySelector('.pf-prev').src = A(b.dataset.v); f.querySelectorAll('[data-pick]').forEach(x => x.classList.toggle('on', x === b)); });
+document.addEventListener('change', e => { const inp = e.target.closest('[data-photo]'); if (!inp || !inp.files[0]) return; const f = inp.closest('.photo-f'); const rd = new FileReader();
+  rd.onload = () => { const im = new Image(); im.onload = () => { const sc = Math.min(1, 1200 / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); let d = c.toDataURL('image/webp', .8); if (!d.startsWith('data:image/webp')) d = c.toDataURL('image/jpeg', .8); f.querySelector('input[type=hidden]').value = d; f.querySelector('.pf-prev').src = d; f.querySelectorAll('[data-pick]').forEach(x => x.classList.remove('on')); }; im.src = rd.result; }; rd.readAsDataURL(inp.files[0]); });
