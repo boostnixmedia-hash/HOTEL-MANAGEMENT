@@ -280,3 +280,6 @@ section{padding:44px 0}
 .loc .wrap>*,.loc .c-card,.loc .c-map{min-width:0}
 .c-row>div{min-width:0;overflow-wrap:anywhere}
 html,body{max-width:100%}
+/* safety net: the page itself never pans sideways, even when the browser is zoomed in */
+html,body{overflow-x:clip}
+.collage .big .btn{max-width:calc(100% - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

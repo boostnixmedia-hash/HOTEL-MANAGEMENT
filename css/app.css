@@ -612,3 +612,6 @@ em,i{font-style:normal}.dot,.cnt,.badge,.kpi b,.num{font-variant-numeric:tabular
 :root[data-theme=dark] .invoice{--p:#141414;--p2:#3a3a3a;--ink:#141414}
 .tape .th.td,.tape .th.td b{color:var(--on-p)}
 :root[data-theme=dark]{--bg:#0d0d0d;--card:#171717;--ink:#ededed;--mut:#a3a3a3;--line:#2b2b2b;--soft:#1f1f1f;--on-p:#111;--side:#0a0a0a;--side-ink:#d4d4d4;--side-mut:#8a8a8a}
+
+/* safety net: the page never pans sideways, even when zoomed in */
+html,body{overflow-x:clip;max-width:100%}
