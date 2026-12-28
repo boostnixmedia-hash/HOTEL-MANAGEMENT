@@ -276,3 +276,7 @@ section{padding:44px 0}
   .mbar b{font-size:17px}
   body{padding-bottom:76px}
 }
+/* never wider than the phone: grid children may shrink, long email/address wraps */
+.loc .wrap>*,.loc .c-card,.loc .c-map{min-width:0}
+.c-row>div{min-width:0;overflow-wrap:anywhere}
+html,body{max-width:100%}
