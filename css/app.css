@@ -573,3 +573,4 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media(max-width:760px){.cart .c-b>.row.mt:last-child{position:sticky;bottom:0;background:var(--card);margin:12px -18px -16px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.cart .c-b>.row.mt:last-child .btn{min-height:48px}}
 @media(min-width:761px) and (max-width:1199px){.bars .br{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.bars .br .bt{grid-column:1/-1;grid-row:2}.bars .br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(max-width:1399px){.hero{grid-template-columns:1fr}}
+@media(max-width:760px){.invoice{overflow-x:auto;padding:18px 14px}.invoice table{font-size:12.5px}.invoice td,.invoice th{padding:6px 5px}.invoice .tot{width:100%!important;max-width:330px}.invoice .iv-h h2{font-size:22px}}
