@@ -557,3 +557,6 @@ main#top{margin-top:-129px}
   .bar-in .hero2 .kick{margin-bottom:10px}
 }
 @media (min-width:1700px){.bar-in .hero2 h1{font-size:64px}.bar-in .hero2 .sub{font-size:17.5px}.bar-in .hero2 .ph2{min-height:560px}}
+/* v1.5.4: content grows on big screens, side space ~128px at 1366 and ~144px at 1920 */
+@media (min-width:761px){.wrap{width:min(1760px,calc(100% - 2*clamp(28px,9.4vw,144px)))}}
+@media (min-width:1700px){.bar-in .hero2 h1{font-size:clamp(64px,3.6vw,80px)}.bar-in .hero2 .sub{font-size:18px}.bar-in .hero2 .ph2{min-height:clamp(560px,32vw,700px)}.bar-in .hero2 .tx .bbar label{padding:16px 22px}.bar-in .hero2 .tx .bbar .btn{min-height:58px}}

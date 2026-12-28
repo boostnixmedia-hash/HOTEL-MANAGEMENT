@@ -66,12 +66,15 @@ function seedDB() {
   // bookings across rooms: 45 days back, 24 days ahead
   let bc = 0;
   const srcs = ['Walk-in', 'Phone', 'Website', 'Booking.com', 'Agoda', 'Expedia', 'Corporate', 'Travel Agent'];
+  /* one room of every type stays free for the website's default dates (tomorrow, 2 nights), so guests always see something to book */
+  const keepFree = new Set(); { const seen = {}; for (const r of T.rooms) { if (r.block || seen[r.type_id]) continue; seen[r.type_id] = 1; keepFree.add(r.id); } }
   for (const r of T.rooms) {
     if (r.block) continue;
     const tp = T.room_types[r.type_id - 1];
     let d = -45 + ri(0, 3);
     while (d < 24) {
       const len = ri(1, r.type_id >= 5 ? 3 : 4);
+      if (keepFree.has(r.id) && d < 3 && d + len > 1) { d += len + ri(0, 2); continue; }
       if (rnd() < (d < 0 ? .78 : d < 8 ? .7 : .45)) {
         const ci = D(d), co = D(d + len);
         let status = d + len < 0 ? 'checked_out' : d + len === 0 ? (rnd() < .55 ? 'checked_in' : 'checked_out') : d <= 0 ? 'checked_in' : 'confirmed';

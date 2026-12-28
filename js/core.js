@@ -1,6 +1,6 @@
 /* Hotel Management System - demo core: helpers, data store, auth, layout, UI kit */
 'use strict';
-const VERSION = '1.5.3';
+const VERSION = '1.5.4';
 const PAGES = {};
 let CUR = 'dashboard';
 const $ = (s, el = document) => el.querySelector(s);
@@ -62,13 +62,15 @@ const nightsTxt = n => n + ' ' + (LANG === 'bn' ? 'রাত' : n === 1 ? 'night
 
 /* ---------- data store (browser storage, demo only) ---------- */
 const KEY = 'hms-northmere-v1';
+const SEED_V = 2;
 let DB = null;
 const TABLES = ['settings', 'roles', 'users', 'room_types', 'seasons', 'rooms', 'guests', 'bookings', 'charges', 'payments', 'menu_categories', 'menu_items', 'tables', 'orders', 'hk_tasks', 'lost_found', 'departments', 'employees', 'attendance', 'leaves', 'payroll', 'expense_categories', 'expenses', 'suppliers', 'supplier_payments', 'inv_categories', 'inv_items', 'stock_moves', 'activity'];
 const DATE_FIELDS = ['date', 'check_in', 'check_out', 'actual_in', 'actual_out', 'created', 'closed', 'done_at', 'join_date', 'from_date', 'to_date', 'paid_on', 'start_date', 'end_date', 'last_login'];
 function saveDB() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} }
 function loadDB() {
   try { const s = localStorage.getItem(KEY); if (s) DB = JSON.parse(s); } catch (e) { DB = null; }
-  if (!DB || !DB.v) { DB = seedDB(); saveDB(); return; }
+  /* untouched sample data is refreshed when the sample set changes (SEED_V); a visitor's own changes are kept */
+  if (!DB || !DB.v || (!DB.touched && DB.sv !== SEED_V)) { DB = seedDB(); DB.sv = SEED_V; saveDB(); return; }
   // keep the demo "live": move all dates forward to today if the data is untouched
   const gap = diffDays(DB.seeded, today());
   if (gap > 0 && !DB.touched) { shiftDates(gap); DB.seeded = today(); saveDB(); }

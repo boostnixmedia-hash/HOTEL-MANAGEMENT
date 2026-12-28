@@ -30,7 +30,7 @@ function showTour(i = 0) {
 }
 GACT.tourSkip = () => { try { localStorage.setItem('hms-tour', '1'); } catch (e) {} closeModal(); };
 GACT.logout = () => { logAct('Logout', ME.username); ME = null; try { localStorage.removeItem('hms-user'); } catch (e) {} showLogin(); };
-GACT.resetDemo = async () => { if (await ask(tb('Reset all demo data to the original sample? Your changes will be lost.', 'সব ডেমো ডেটা আগের মতো করে দেবেন? আপনার পরিবর্তন মুছে যাবে।'), tb('Reset', 'রিসেট'))) { DB = seedDB(); saveDB(); toast(tb('Demo data restored', 'ডেমো ডেটা আগের মতো হয়েছে')); boot(); } };
+GACT.resetDemo = async () => { if (await ask(tb('Reset all demo data to the original sample? Your changes will be lost.', 'সব ডেমো ডেটা আগের মতো করে দেবেন? আপনার পরিবর্তন মুছে যাবে।'), tb('Reset', 'রিসেট'))) { DB = seedDB(); DB.sv = SEED_V; saveDB(); toast(tb('Demo data restored', 'ডেমো ডেটা আগের মতো হয়েছে')); boot(); } };
 
 function go(page) { if (!MOD[page] && !PAGES[page]) page = 'dashboard'; if (location.hash !== '#' + page) location.hash = page; else render(); }
 window.addEventListener('hashchange', () => render());
