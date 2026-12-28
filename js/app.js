@@ -2,7 +2,7 @@
 'use strict';
 
 function setTheme(th) { document.documentElement.dataset.theme = th; try { localStorage.setItem('hms-theme', th); } catch (e) {} themeLogos(); }
-function themeLogos() { const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); const st = S(); $$('img.themed').forEach(i => i.src = dark ? (st.logo_white || 'img/logo-white.webp') : (st.logo_navy || 'img/logo-black.webp')); }
+function themeLogos() { const dark = document.documentElement.dataset.theme === 'dark'; const st = S(); $$('img.themed').forEach(i => i.src = dark ? (st.logo_white || 'img/logo-white.webp') : (st.logo_navy || 'img/logo-black.webp')); }
 GACT.theme = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 GACT.lang = () => { LANG = LANG === 'bn' ? 'en' : 'bn'; try { localStorage.setItem('hms-lang', LANG); } catch (e) {} document.body.className = 'lang-' + LANG; boot(); };
 GACT.side = () => document.body.classList.toggle('side-open');
