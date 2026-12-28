@@ -15,7 +15,7 @@ function seedDB() {
   const td = today(); const D = n => addDays(td, n);
 
   T.settings.push({ id: 1, hotel_name: 'Northmere House', logo_navy: '', logo_white: '', tagline: 'Hotel management', address: 'Plot 12, Road 45, Gulshan 2, Dhaka 1212', phone: '+880 1700-000000', email: 'reservations@northmerehouse.example',
-    website: 'www.northmerehouse.example', bin: '000000000-0101', currency: '৳', vat: 15, service_charge: 10, check_in_time: '14:00', check_out_time: '12:00', late_fee_pct: 50, invoice_prefix: 'NMH-', invoice_note: 'Thank you for staying with us. We hope to welcome you back soon.',
+    website: 'www.northmerehouse.example', bin: '000000000-0101', currency: 'BDT', vat: 15, service_charge: 10, check_in_time: '14:00', check_out_time: '12:00', late_fee_pct: 50, invoice_prefix: 'NMH-', invoice_note: 'Thank you for staying with us. We hope to welcome you back soon.',
     pay_methods: 'Cash,bKash,Nagad,Card,Bank Transfer', sources: 'Walk-in,Phone,Website,Booking.com,Agoda,Expedia,Travel Agent,Corporate', star: 5, rooms_note: '' });
 
   const P = (o) => o; // permissions: 0 none, 1 view, 2 full

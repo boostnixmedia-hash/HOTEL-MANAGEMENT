@@ -351,3 +351,109 @@ html,body{overflow-x:clip}
 @media (min-width:761px){
   .wrap{max-width:none;width:min(1180px,calc(100% - 2*clamp(28px,9.4vw,128px)));padding-left:0;padding-right:0}
 }
+/* phone: the Book now bar is hidden on the first screen and slides in once you scroll past the search box */
+@media (max-width:760px){
+  .mbar{transform:translateY(110%);transition:transform .25s ease;will-change:transform}
+  .mbar.show{transform:none}
+}
+/* main buttons: full pill, soft shadow, small arrow, gentle hover (owner's reference button, in black and white) */
+.btn,.room .bk,.pill,.tabs a,.mtabs button{border-radius:999px}
+.btn-dark{box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .18s ease,box-shadow .18s ease,background .18s}
+.btn-dark:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(0,0,0,.24)}
+.btn-dark:not(:disabled)::after{content:"\2192";font-size:1.15em;line-height:1;margin-left:2px;transition:transform .18s}
+.btn-dark:hover::after{transform:translateX(3px)}
+.btn-dark:disabled{box-shadow:none}
+.btn-line{box-shadow:0 2px 8px rgba(0,0,0,.06)}
+/* ===== v1.5 first screen: header over the hotel photo, icon tabs, big headline, wide search bar, "Why" cards ===== */
+.hdr{transition:background .2s,border-color .2s}
+.hdr .wrap:first-child{height:72px}
+.hdr.over{position:sticky;background:transparent;border-color:transparent;color:#fff}
+.hdr.over.solid{background:#fff;border-color:var(--line);color:#141414;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.hdr .tools .cur{font-weight:700;font-size:14px;letter-spacing:.5px;padding:0 6px}
+.ic-btn{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;border:0;background:transparent;color:inherit;cursor:pointer}
+.ic-btn:hover{background:rgba(127,127,127,.15)}
+.hdr .mnu{display:none}
+.hdr.over:not(.solid) .pill{background:transparent;color:#fff;border-color:rgba(255,255,255,.85)}
+.hdr.over:not(.solid) .pill.dark{background:#fff;color:#141414;border-color:#fff}
+.hdr.over:not(.solid) .lmenu summary{color:#fff}
+.hdr .tabs{margin:0;padding:4px 0 12px;gap:6px}
+.hdr .tabs a{height:40px;gap:8px;padding:0 16px;border:1px solid transparent;color:inherit;font-size:14.5px;font-weight:500;background:transparent}
+.hdr .tabs a svg{width:18px;height:18px}
+.hdr .tabs a.on,.hdr .tabs a:hover{background:transparent;color:inherit;border-color:currentColor}
+.hdr.over:not(.solid) .tabs a.on,.hdr.over:not(.solid) .tabs a:hover{background:rgba(255,255,255,.12)}
+/* hero */
+main#top{margin-top:-129px}
+.hero2{position:relative;min-height:540px;display:flex;align-items:flex-end;color:#fff;background:#111;overflow:hidden}
+.hero2>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero2::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,.55) 100%)}
+.hero2 .wrap{position:relative;z-index:1;padding-top:170px;padding-bottom:96px}
+.hero2 .kick{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.6px;opacity:.92;margin:0 0 10px}
+.hero2 h1{font-family:var(--serif,'Cormorant Garamond',serif);font-weight:600;font-size:clamp(40px,5vw,68px);line-height:1.04;margin:0;max-width:760px}
+.hero2 .sub{font-size:clamp(16px,1.5vw,20px);margin:14px 0 0;max-width:620px;opacity:.95}
+/* wide search bar half over the photo */
+.strip{background:transparent;padding:0;margin-top:-38px;position:relative;z-index:5}
+.strip .bbar{box-shadow:0 14px 40px rgba(0,0,0,.18);border:1px solid #e6e6e6;border-radius:14px}
+.strip .bbar label{padding:14px 20px}
+.strip .bbar .btn{min-height:52px;padding:0 48px}
+/* why row */
+.why{padding:46px 0 10px}
+.why h2{font-family:var(--serif,'Cormorant Garamond',serif);font-size:clamp(26px,2.6vw,36px);margin:0 0 18px}
+.why4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.why4>div{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.why4 svg{width:24px;height:24px}
+.why4 b{font-size:16px}
+.why4 p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.5}
+@media (max-width:1100px){.why4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .hdr .wrap:first-child{height:56px;gap:6px}
+  .hdr .tools .cur,.hdr .tools .lmenu,.hdr .tools .help,.hdr .tools .staff{display:none}
+  .hdr .mnu{display:inline-grid}
+  .hdr .tabs{padding:2px 0 10px;margin:0 -16px;padding-left:16px;padding-right:16px}
+  .hdr .tabs a{height:38px;padding:0 14px;font-size:14px}
+  main#top{margin-top:-107px}
+  .hero2{min-height:0}
+  .hero2 .wrap{padding-top:128px;padding-bottom:62px}
+  .hero2 .kick{font-size:12.5px;margin-bottom:6px}
+  .hero2 h1{font-size:34px}
+  .hero2 .sub{font-size:15px;margin-top:8px}
+  .strip{margin-top:-40px}
+  .strip .bbar{grid-template-columns:1fr;border-radius:12px}
+  .strip .bbar label,.strip .bbar label:nth-child(1){border-right:0;border-bottom:1px solid var(--line);padding:11px 14px}
+  .strip .bbar label:nth-child(3){grid-column:auto}
+  .strip .bbar .btn{margin:10px;min-height:50px;width:auto}
+  .why{padding:30px 0 0}
+  .why4{grid-template-columns:1fr 1fr;gap:10px}
+  .why4>div{padding:14px}
+  .why4 p{font-size:12.5px}
+}
+/* phone menu panel */
+.smenu{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.45);display:flex;justify-content:flex-end;animation:fadeIn .15s}
+.smenu .sm-p{width:min(340px,88vw);height:100%;background:#fff;color:#141414;padding:16px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;overflow:auto}
+.smenu .sm-h{display:flex;justify-content:space-between;align-items:center}
+.smenu nav{display:flex;flex-direction:column}
+.smenu nav a{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);font-weight:500}
+.smenu nav a svg{width:19px;height:19px}
+.smenu .sm-l small{color:var(--mut)}
+.smenu .sm-l div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.smenu .sm-l button{height:36px;padding:0 14px;border-radius:999px;border:1px solid #ccc;background:#fff;font:inherit;font-size:14px;cursor:pointer}
+.smenu .sm-l button.on{border-color:#141414;font-weight:700}
+.smenu .sm-f{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+/* PC: headline on the left on white, one large sharp hotel photo on the right; search bar across the bottom of both */
+@media (min-width:761px){
+  main#top{margin-top:0}
+  .hero2{display:block;min-height:0;background:#fff;color:#141414;overflow:visible}
+  .hero2::after{display:none}
+  .hero2 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;padding-top:34px;padding-bottom:70px}
+  .hero2>img{display:none}
+  .hero2 .ph2{border-radius:18px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 18px 40px rgba(0,0,0,.14)}
+  .hero2 .ph2 img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero2 .kick{color:#555;opacity:1}
+  .hero2 .sub{color:#444}
+  .strip{margin-top:-56px}
+}
+@media (max-width:760px){.hero2 .ph2{display:none}}
+.hdr nav.tabs{display:flex;margin-left:0;font-weight:500}
+.hdr .wrap+.wrap{height:auto;display:block}
+@media (min-width:761px){.hdr .tabs a{padding:0 13px}.hero2 .wrap{padding-top:22px;padding-bottom:72px}}
+.hero2 .kick>*{color:inherit!important}

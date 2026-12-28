@@ -43,25 +43,21 @@ function page() {
     [tb('Is there parking?', 'পার্কিং আছে?'), tb('Yes, free secure basement parking for guests.', 'হ্যাঁ, অতিথিদের জন্য ফ্রি নিরাপদ বেসমেন্ট পার্কিং।')],
     [tb('Which ID do I need at check-in?', 'চেক-ইনে কোন পরিচয়পত্র লাগবে?'), tb('A national ID card or passport for every adult guest.', 'প্রত্যেক বড় অতিথির জাতীয় পরিচয়পত্র বা পাসপোর্ট।')]];
   const star = '<span class="stars" aria-label="' + (st.star || 5) + ' star">' + icon('star', 15).repeat(+st.star || 5) + '</span>';
-  const tabs = [['#overview', tb('Overview', 'সংক্ষেপে')], ['#rooms', tb('Rooms', 'রুম')], ['#facts', tb('Quick facts', 'জরুরি তথ্য')], ['#dining', tb('Dining', 'রেস্টুরেন্ট')], ['#menu', tb('Menu', 'মেনু')], ['#amenities', tb('Amenities', 'সুবিধা')], ['#gallery', tb('Gallery', 'ছবি')], ['#nearby', tb('Nearby', 'আশেপাশে')], ['#location', tb('Location', 'ঠিকানা ও ম্যাপ')], ['#faq', tb('FAQ', 'প্রশ্ন')]];
+  const tabs = [['#overview', tb('Overview', 'সংক্ষেপে'), 'home'], ['#rooms', tb('Rooms', 'রুম'), 'bed'], ['#dining', tb('Restaurant', 'রেস্টুরেন্ট'), 'tools-kitchen-2'], ['#menu', tb('Menu', 'মেনু'), 'chef-hat'], ['#amenities', tb('Services', 'সুবিধা'), 'sparkles'], ['#gallery', tb('Gallery', 'ছবি'), 'photo'], ['#facts', tb('Quick facts', 'জরুরি তথ্য'), 'info-circle'], ['#nearby', tb('Nearby', 'আশেপাশে'), 'building'], ['#location', tb('Location', 'ঠিকানা ও ম্যাপ'), 'map-pin'], ['#faq', tb('FAQ', 'প্রশ্ন'), 'list-details']];
   const sec = (id, title, sub, body) => '<section id="' + id + '"><div class="wrap"><div class="sec-h"><h2>' + title + '</h2>' + (sub ? '<p>' + h(sub) + '</p>' : '') + '</div>' + body + '</div></section>';
-  return '<header class="hdr" id="hdr"><div class="wrap"><a href="#top" class="logo" aria-label="' + h(st.hotel_name) + '"><img src="' + logoSrc('navy') + '" alt="' + h(st.hotel_name) + '" width="128" height="42"></a>' +
-    '<nav><a href="#rooms">' + tb('Rooms', 'রুম') + '</a><a href="#dining">' + tb('Dining', 'রেস্টুরেন্ট') + '</a><a href="#amenities">' + tb('Amenities', 'সুবিধা') + '</a><a href="#gallery">' + tb('Gallery', 'ছবি') + '</a><a href="#location">' + tb('Contact', 'যোগাযোগ') + '</a></nav>' +
-    '<div class="tools"><button class="pill mybk" data-a="myBk">' + icon('ticket', 15) + '<span>' + tb('My booking', 'আমার বুকিং') + '</span></button>' + langMenu() + '<a class="pill dark" href="staff.html" rel="nofollow">' + icon('lock', 15) + '<span>Staff Login</span></a></div></div></header>' +
-    '<main id="top"><div class="tbar"><div class="wrap"><div><div class="crumbs">' + tb('Home', 'হোম') + ' ' + icon('chevron-right', 12) + ' ' + h(tb('Bangladesh', 'বাংলাদেশ')) + ' ' + icon('chevron-right', 12) + ' ' + h(city) + ' ' + icon('chevron-right', 12) + ' <b>' + h(st.hotel_name) + '</b></div>' +
-    '<h1>' + h(st.hotel_name) + ', ' + h(city) + ' ' + star + '</h1></div></div></div>' +
-    '<div class="wrap" style="padding:0"><div class="collage"><div class="big"><img src="img/login.webp" alt="' + h(st.hotel_name) + '" fetchpriority="high"><a class="btn btn-line-w gbtn" href="#gallery">' + icon('photo', 16) + tb('See the gallery', 'সব ছবি দেখুন') + '</a></div>' +
-    '<div class="two"><div><img src="img/room-deluxe.webp" alt="" ></div><div><img src="img/exterior.webp" alt=""></div></div>' +
-    '<div class="info"><p class="lead">' + h(tb('Comfortable rooms, a calm pool, all-day dining and warm Bangladeshi hospitality in the heart of ' + city + '.', city + '-এর প্রাণকেন্দ্রে আরামের রুম, শান্ত পুল, সারাদিনের খাবার আর আন্তরিক আতিথেয়তা।')) + '</p>' +
-    '<div class="ct"><a href="mailto:' + h(st.email) + '" aria-label="Email">' + icon('mail', 17) + '</a><a href="tel:' + h(String(st.phone).replace(/[^\d+]/g, '')) + '" aria-label="Phone">' + icon('phone', 17) + '</a><span>' + icon('map-pin', 17) + h(placeLine()) + '</span></div>' +
-    '<span class="chip">' + icon('check', 14) + tb('Pay at the hotel', 'টাকা দেবেন হোটেলে') + '</span>' +
-    '<a class="from" href="#rooms">' + icon('calendar', 22) + '<div><small>' + tb('From', 'শুরু') + '</small><b>' + money(minRate) + '</b> <small style="display:inline">/ ' + tb('night', 'রাত') + '</small><small>' + tb('Lowest rate for the next 60 days', 'আগামী ৬০ দিনের সবচেয়ে কম দাম') + '</small></div>' + icon('chevron-right', 20) + '</a></div></div></div>' +
+  return '<header class="hdr over" id="hdr"><div class="wrap"><a href="#top" class="logo" aria-label="' + h(st.hotel_name) + '"><img src="' + logoSrc('white') + '" alt="' + h(st.hotel_name) + '" width="128" height="42"></a>' +
+    '<div class="tools"><span class="cur" title="' + tb('Prices in Bangladeshi taka', 'দাম বাংলাদেশি টাকায়') + '">BDT</span>' + langMenu() + '<a class="ic-btn help" href="#location" aria-label="' + tb('Help and contact', 'সাহায্য ও যোগাযোগ') + '">' + icon('info-circle', 20) + '</a>' +
+    '<button class="pill mybk" data-a="myBk" aria-label="' + tb('My booking', 'আমার বুকিং') + '">' + icon('ticket', 16) + '<span>' + tb('My booking', 'আমার বুকিং') + '</span></button><a class="pill dark staff" href="staff.html" rel="nofollow">' + icon('lock', 15) + '<span>Staff login</span></a>' +
+    '<button class="ic-btn mnu" data-a="siteMenu" aria-label="' + tb('Menu', 'মেনু') + '">' + icon('menu-2', 22) + '</button></div></div>' +
+    '<div class="wrap"><nav class="tabs" id="tabs">' + tabs.map(([href, l, ic], i) => '<a href="' + href + '"' + (i ? '' : ' class="on"') + '>' + icon(ic, 17) + '<span>' + h(l) + '</span></a>').join('') + '</nav></div></header>' +
+    '<main id="top"><section class="hero2"><img src="img/login.webp" alt="" fetchpriority="high"><div class="wrap"><div class="tx"><p class="kick">' + star + ' ' + h(placeLine()) + '</p><h1>' + h(tb('Your stay at ' + st.hotel_name, st.hotel_name + '-এ আপনার থাকা')) + '</h1><p class="sub">' + h(tb('Pick your dates, see free rooms and book in two minutes. Pay at the hotel.', 'তারিখ দিন, খালি রুম দেখুন, দুই মিনিটে বুক করুন। টাকা দেবেন হোটেলে।')) + '</p></div><div class="ph2"><img src="img/login.webp" alt="' + h(st.hotel_name) + '"></div></div></section>' +
     '<div class="strip" id="strip"><div class="wrap"><form class="bbar" id="bbar">' +
     '<label>' + icon('calendar', 20) + '<div><span>' + tb('Check-in', 'চেক-ইন') + '</span><input type="date" id="qci" value="' + Q.ci + '" min="' + today() + '" required></div></label>' +
     '<label>' + icon('calendar', 20) + '<div><span>' + tb('Check-out', 'চেক-আউট') + '</span><input type="date" id="qco" value="' + Q.co + '" min="' + addDays(today(), 1) + '" required></div></label>' +
     '<label>' + icon('users', 20) + '<div><span>' + tb('Guests', 'অতিথি') + '</span><select id="qg">' + [1, 2, 3, 4, 5, 6].map(n => '<option value="' + n + '"' + (n === Q.g ? ' selected' : '') + '>' + n + ' ' + (LANG === 'bn' ? 'জন' : (n > 1 ? 'adults' : 'adult')) + '</option>').join('') + '</select></div></label>' +
-    '<button class="btn btn-dark">' + tb('Book', 'খালি রুম দেখুন') + '</button></form>' +
-    '<nav class="tabs" id="tabs">' + tabs.map(([href, l], i) => '<a href="' + href + '"' + (i ? '' : ' class="on"') + '>' + h(l) + '</a>').join('') + '</nav></div></div>' +
+    '<button class="btn btn-dark">' + tb('Search', 'খালি রুম দেখুন') + '</button></form>' +
+    '</div></div>' +
+    '<section class="why"><div class="wrap"><h2>' + h(tb('Why ' + st.hotel_name, 'কেন ' + st.hotel_name)) + '</h2><div class="why4"><div>' + icon('wallet', 22) + '<b>' + tb('Pay at the hotel', 'টাকা দেবেন হোটেলে') + '</b><p>' + tb('No online payment needed. Pay by cash, card, bKash or Nagad when you arrive.', 'অনলাইনে টাকা লাগবে না। এসে নগদ, কার্ড, বিকাশ বা নগদে দিন।') + '</p></div><div>' + icon('clock', 22) + '<b>' + tb('Check-in from '+st.check_in_time+'', 'চেক-ইন '+st.check_in_time+' থেকে') + '</b><p>' + tb('Check-out by '+st.check_out_time+'. Tell us your arrival time when you book.', 'চেক-আউট '+st.check_out_time+'-এর মধ্যে। বুকিংয়ের সময় কখন আসবেন জানান।') + '</p></div><div>' + icon('tools-kitchen-2', 22) + '<b>' + tb('Room service 24 hours', '২৪ ঘণ্টা রুম সার্ভিস') + '</b><p>' + tb('All-day restaurant with Bangladeshi, Chinese, Thai and Continental food.', 'সারাদিনের রেস্টুরেন্ট: দেশি, চাইনিজ, থাই আর কন্টিনেন্টাল খাবার।') + '</p></div><div>' + icon('wifi', 22) + '<b>' + tb('Free Wi-Fi', 'ফ্রি Wi-Fi') + '</b><p>' + tb('Free Wi-Fi, air conditioning and a smart TV in every room type.', 'প্রতিটা রুমে ফ্রি Wi-Fi, এসি আর স্মার্ট টিভি।') + '</p></div></div></div></section>' +
 
     '<section id="overview"><div class="wrap"><div class="card ov"><div class="main"><h2>' + h(tb('Business comfort and resort-style calm in ' + city, city + '-এ ব্যবসার সুবিধা আর রিসোর্টের মতো শান্তি')) + '</h2>' +
     '<p>' + h(tb('Welcome to ' + st.hotel_name + '. Every room is quiet, spotless and made for real rest, with fast Wi-Fi, blackout curtains and a proper work desk.', st.hotel_name + '-এ স্বাগতম। প্রতিটি রুম শান্ত, পরিষ্কার আর আরামের জন্য তৈরি। দ্রুত ওয়াই-ফাই, অন্ধকার পর্দা আর কাজের ডেস্ক আছে।')) + '</p>' +
@@ -212,7 +208,8 @@ function boot() {
   document.getElementById('site').innerHTML = page(); renderRooms();
   const ids = [...document.querySelectorAll('#tabs a')].map(a => a.getAttribute('href').slice(1));
   const onS = () => { let cur = ids[0]; for (const id of ids) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < 200) cur = id; } if (scrollY > 50) { trkOnce('views', cur); if (cur === 'rooms') trkOnce('funnel', 'room'); } document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur)); };
-  window.onscroll = onS; onS();
+  const hdrSolid = () => { const hd = document.getElementById('hdr'); if (!hd) return; const solid = scrollY > 20 || innerWidth > 760; if (hd.classList.contains('solid') !== solid) { hd.classList.toggle('solid', solid); const im = hd.querySelector('.logo img'); if (im) im.src = logoSrc(solid ? 'navy' : 'white'); } };
+  window.onscroll = () => { onS(); hdrSolid(); }; addEventListener('resize', hdrSolid); onS(); hdrSolid();
   document.getElementById('bbar').addEventListener('submit', e => {
     e.preventDefault(); const ci = document.getElementById('qci').value, co = document.getElementById('qco').value;
     if (!ci || !co || ci < today()) { toastS(tb('Please choose a check-in date from today', 'আজ বা পরের কোনো চেক-ইন তারিখ দিন')); return; }
@@ -243,3 +240,18 @@ document.addEventListener('DOMContentLoaded', () => { loadDB(); document.title =
 
 window.addEventListener('offline', () => toastS(tb('No internet right now. Check your Wi-Fi or mobile data, then try again.', 'এখন ইন্টারনেট নেই। Wi-Fi বা মোবাইল ডেটা চালু করে আবার চেষ্টা করুন।')));
 window.addEventListener('online', () => toastS(tb('You are back online.', 'ইন্টারনেট ফিরে এসেছে।')));
+/* show the phone Book now bar only after the visitor has scrolled past the date search box */
+(() => { let tick = false;
+  const upd = () => { tick = false; const bar = document.querySelector('.mbar'), sb = document.querySelector('.bbar'); if (!bar) return;
+    const past = sb ? sb.getBoundingClientRect().bottom < 0 : scrollY > 500;
+    const sheet = document.querySelector('.sheet-bg');
+    bar.classList.toggle('show', past && !sheet); };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  addEventListener('hashchange', () => setTimeout(upd, 60)); new MutationObserver(() => setTimeout(upd, 30)).observe(document.body, { childList: true }); setTimeout(upd, 300); })();
+
+/* phone menu: sections, language, staff login */
+GACT.siteMenu = () => { const old = document.querySelector('.smenu'); if (old) { old.remove(); return; }
+  const links = [...document.querySelectorAll('#tabs a')].map(a => '<a href="' + a.getAttribute('href') + '">' + a.innerHTML + '</a>').join('');
+  const d = document.createElement('div'); d.className = 'smenu';
+  d.innerHTML = '<div class="sm-p"><div class="sm-h"><b>' + tb('Menu', 'মেনু') + '</b><button class="ic-btn" data-a="siteMenu" aria-label="Close">' + icon('x', 20) + '</button></div><nav>' + links + '</nav><div class="sm-l"><small>' + tb('Language', 'ভাষা') + '</small><div>' + LANGS.map(([c, n]) => '<button data-a="setLang" data-id="' + c + '" class="' + (c === LANG ? 'on' : '') + '">' + h(n) + '</button>').join('') + '</div></div><div class="sm-f"><span class="cur">BDT</span><a class="btn btn-line" href="staff.html" rel="nofollow">' + icon('lock', 15) + 'Staff login</a></div></div>';
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('nav a')) d.remove(); }); document.body.appendChild(d); };

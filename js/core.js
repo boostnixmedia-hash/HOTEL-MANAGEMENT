@@ -1,6 +1,6 @@
 /* Hotel Management System - demo core: helpers, data store, auth, layout, UI kit */
 'use strict';
-const VERSION = '1.4.2';
+const VERSION = '1.5.0';
 const PAGES = {};
 let CUR = 'dashboard';
 const $ = (s, el = document) => el.querySelector(s);
@@ -24,7 +24,9 @@ const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const dfmt = s => { if (!s) return '—'; const d = parseD(s); return pad(d.getDate()) + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); };
 const dshort = s => { const d = parseD(s); return pad(d.getDate()) + ' ' + MON[d.getMonth()]; };
 const nowStamp = () => { const d = new Date(); return ymd(d) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
-const money = (n, sym = true) => { n = Math.round((+n || 0) * 100) / 100; const neg = n < 0; const s = Math.abs(n).toLocaleString('en-IN', { maximumFractionDigits: 2 }); return (neg ? '-' : '') + (sym ? (S().currency || '৳') : '') + s; };
+/* currency: always 'BDT 8,584' (the owner does not want the taka sign anywhere) */
+const CURR = () => { const c = S().currency; return (c && c !== '৳' && c !== 'BDT') ? c : 'BDT\u00a0'; };
+const money = (n, sym = true) => { n = Math.round((+n || 0) * 100) / 100; const neg = n < 0; const s = Math.abs(n).toLocaleString('en-IN', { maximumFractionDigits: 2 }); return (neg ? '-' : '') + (sym ? CURR() : '') + s; };
 const round2 = n => Math.round((+n || 0) * 100) / 100;
 
 /* ---------- language ---------- */

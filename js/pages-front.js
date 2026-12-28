@@ -94,13 +94,13 @@ function bookingForm(pre = {}) {
     '<div class="c-full"><div class="row between" style="margin-bottom:6px"><span class="muted" style="font-size:13px;font-weight:600" id="bf-avail"></span><span class="muted" style="font-size:12.5px">' + h(tb('Pick one room, or several for a group booking', 'একটা রুম বাছুন, গ্রুপ বুকিংয়ে একাধিক')) + '</span></div><div class="pick-rooms" id="bf-rooms"></div></div>' +
     '<label class="fld c-sixth"><span>' + t('Adults') + '</span><input type="number" name="adults" value="2" min="1"></label>' +
     '<label class="fld c-sixth"><span>' + t('Children') + '</span><input type="number" name="children" value="0" min="0"></label>' +
-    '<label class="fld c-third"><span>' + h(tb('Rate per night', 'প্রতি রাতের ভাড়া')) + ' (৳)</span><input type="number" name="rate" id="bf-rate" min="0" step="1"></label>' +
-    '<label class="fld c-third"><span>' + t('Discount') + ' (৳)</span><input type="number" name="discount" value="0" min="0"></label>' +
+    '<label class="fld c-third"><span>' + h(tb('Rate per night', 'প্রতি রাতের ভাড়া')) + ' (' + CURR().trim() + ')</span><input type="number" name="rate" id="bf-rate" min="0" step="1"></label>' +
+    '<label class="fld c-third"><span>' + t('Discount') + ' (' + CURR().trim() + ')</span><input type="number" name="discount" value="0" min="0"></label>' +
     '<label class="fld c-third"><span>' + t('Source') + '</span><select name="source">' + opts(sources(), pre.walkin ? 'Walk-in' : 'Phone') + '</select></label>' +
     '<label class="fld c-third"><span>' + h(tb('Meal plan', 'খাবার')) + '</span><select name="meal_plan">' + opts(['Room only', 'Breakfast included', 'Half board', 'Full board'], 'Breakfast included') + '</select></label>' +
     '<label class="fld c-third"><span>' + t('Status') + '</span><select name="status">' + opts([['confirmed', t('Confirmed')], ['pending', t('Pending')]], 'confirmed') + '</select></label>' +
     '<div class="sec-t">' + h(tb('Advance payment', 'অগ্রিম')) + '</div>' +
-    '<label class="fld c-third"><span>' + t('Amount') + ' (৳)</span><input type="number" name="advance" value="0" min="0"></label>' +
+    '<label class="fld c-third"><span>' + t('Amount') + ' (' + CURR().trim() + ')</span><input type="number" name="advance" value="0" min="0"></label>' +
     '<label class="fld c-third"><span>' + t('Method') + '</span><select name="method">' + opts(payMethods(), 'Cash') + '</select></label>' +
     '<label class="fld c-third"><span>' + h(tb('Transaction ref', 'ট্রানজেকশন নং')) + '</span><input name="ref"></label>' +
     '<label class="fld c-full"><span>' + t('Notes') + '</span><input name="notes" placeholder="' + h(tb('Special requests, arrival time…', 'বিশেষ অনুরোধ, আসার সময়…')) + '"></label>' +

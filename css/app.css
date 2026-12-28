@@ -734,3 +734,10 @@ html,body{overflow-x:clip;max-width:100%}
 }
 .dp-reset{display:flex;align-items:center;gap:6px;margin:12px auto 0;border:0;background:none;color:var(--mut);font:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .dp-reset:hover{color:var(--tx,#141414)}
+
+/* buttons match the website: full pill; the main (black) button gets a soft shadow */
+.btn{border-radius:999px}
+.btn.pri{box-shadow:0 6px 16px rgba(0,0,0,.16);transition:transform .15s,box-shadow .15s}
+.btn.pri:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(0,0,0,.22)}
+#loginForm .btn.pri::after{content:"\2192";font-size:1.1em;margin-left:2px}
+.btn.sm{border-radius:999px}
