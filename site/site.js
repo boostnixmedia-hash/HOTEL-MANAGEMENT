@@ -93,7 +93,6 @@ function page() {
     sec('faq', tb('Frequently asked questions', 'সাধারণ প্রশ্ন'), '', '<div class="card faq">' + faq.map(([q, a]) => '<details><summary>' + h(q) + icon('plus', 18) + '</summary><p>' + h(a) + '</p></details>').join('') + '</div>') +
     '</main><footer class="foot"><div class="wrap"><img src="' + logoSrc('white') + '" alt="' + h(st.hotel_name) + '" width="128" height="42" loading="lazy"><nav><a href="#rooms">' + tb('Rooms', 'রুম') + '</a><a href="#menu">' + tb('Menu', 'মেনু') + '</a><a href="#location">' + tb('Contact', 'যোগাযোগ') + '</a><a href="#faq">' + tb('FAQ', 'প্রশ্ন') + '</a><a href="staff.html">Staff Login</a></nav>' +
     '<div class="cp">© ' + new Date().getFullYear() + ' ' + h(st.hotel_name) + '. ' + tb('All rights reserved.', 'সর্বস্বত্ব সংরক্ষিত।') + '</div></div></footer>' +
-    '<div class="fab"><a href="#" data-a="contactFab" data-id="wa" aria-label="WhatsApp">' + icon('whatsapp', 22) + '</a><a href="#" data-a="contactFab" data-id="call" aria-label="' + tb('Call the hotel', 'হোটেলে কল') + '">' + icon('phone', 20) + '</a></div>' +
     '<div class="mbar"><div><small>' + tb('Rooms from', 'রুম শুরু') + '</small><b>' + money(minRate) + '</b> <small style="display:inline">/ ' + tb('night', 'রাত') + '</small></div><a class="btn btn-dark" href="#top" data-a="toTop">' + tb('Book now', 'বুক করুন') + '</a></div>';
 }
 
@@ -242,9 +241,5 @@ const SITE_HASH = ['', '#top', '#overview', '#rooms', '#facts', '#amenities', '#
 if (!SITE_HASH.includes(location.hash)) location.replace('staff.html' + location.hash);
 document.addEventListener('DOMContentLoaded', () => { loadDB(); document.title = S().hotel_name + ' · ' + tb('Hotel in ' + placeLine(), placeLine() + '-এ হোটেল'); boot(); });
 
-/* WhatsApp / Call buttons. The sample number (ending 000000) is not real, so we explain instead of dialling a stranger. */
-GACT.contactFab = kind => { const ph = (S().phone || '').replace(/[^0-9+]/g, ''); trk('click', kind === 'wa' ? 'WhatsApp' : 'Call');
-  if (!ph || /0{6}$/.test(ph)) { toastS(tb('Demo number. In the real website this button opens ' + (kind === 'wa' ? 'WhatsApp chat' : 'a phone call') + ' with the hotel.', 'এটা ডেমো নম্বর। আসল ওয়েবসাইটে এই বোতাম চাপলে হোটেলের সাথে ' + (kind === 'wa' ? 'WhatsApp চ্যাট' : 'ফোন কল') + ' খুলবে।')); return; }
-  location.href = kind === 'wa' ? 'https://wa.me/' + ph.replace(/^\+/, '') : 'tel:' + ph; };
 window.addEventListener('offline', () => toastS(tb('No internet right now. Check your Wi-Fi or mobile data, then try again.', 'এখন ইন্টারনেট নেই। Wi-Fi বা মোবাইল ডেটা চালু করে আবার চেষ্টা করুন।')));
 window.addEventListener('online', () => toastS(tb('You are back online.', 'ইন্টারনেট ফিরে এসেছে।')));
