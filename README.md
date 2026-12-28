@@ -26,5 +26,3 @@ Tap a role on the login screen. Demo accounts:
 - Plain HTML, CSS and JavaScript. No build step, no server needed.
 
 Photo credits: see [IMAGE-CREDITS.md](IMAGE-CREDITS.md).
-
-Designed & developed by [Abid Islam](https://www.linkedin.com/in/abid-islam-a926ab2b5/) · [Boostnix Media](https://boostnixmedia.com/)

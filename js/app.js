@@ -53,7 +53,7 @@ function showLogin(err) {
     '<label class="fld"><span>' + t('Password') + '</span><input id="lp" name="p" type="password" autocomplete="current-password" value="admin123" required></label>' +
     '<button class="btn pri" style="height:48px;font-size:15px;width:100%;justify-content:center">' + icon('login', 18) + t('Sign in') + '</button>' +
     '<div class="demo-pick"><div class="muted dp-h">' + h(tb('Demo logins: tap one to fill the boxes', 'ডেমো লগইন: চাপ দিলে ঘরে বসে যাবে')) + '</div><div class="demo-acc">' + accs.map(([u, p, r, rb, ic], i) => '<button type="button" class="' + (i ? '' : 'on') + '" data-a="demoacc" data-id="' + u + '|' + p + '">' + icon(ic, 18) + '<span><b>' + h(tb(r, rb)) + '</b><small>' + u + ' / ' + p + '</small></span></button>').join('') + '</div></div>' +
-    credit() + '</form></div></div>';
+    '</form></div></div>';
   ACT = { demoacc: id => { const [u, p] = id.split('|'); $('#lu').value = u; $('#lp').value = p; document.querySelectorAll('.demo-acc button').forEach(b => b.classList.toggle('on', b.dataset.id === id)); } };
   $('#loginForm').addEventListener('submit', async e => {
     e.preventDefault();
