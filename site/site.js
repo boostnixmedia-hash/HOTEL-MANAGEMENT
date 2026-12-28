@@ -65,7 +65,7 @@ function page() {
     '<div class="feat3"><div>' + icon('building', 34) + h(tb('Central location', 'শহরের কেন্দ্রে')) + '</div><div>' + icon('tools-kitchen-2', 34) + h(tb('All-day dining', 'সারাদিনের খাবার')) + '</div><div>' + icon('users-group', 34) + h(tb('Meetings & events', 'মিটিং ও অনুষ্ঠান')) + '</div></div></div>' +
     '<aside><h3>' + tb('Featured services', 'বিশেষ সুবিধা') + '</h3><ul>' + [tb('Breakfast buffet', 'নাশতার বুফে'), tb('Fitness centre', 'জিম'), tb('Free Wi-Fi', 'ফ্রি ওয়াই-ফাই'), tb('Meeting rooms', 'মিটিং রুম'), tb('Outdoor pool', 'সুইমিং পুল'), tb('Airport transfer', 'এয়ারপোর্ট ট্রান্সফার')].map(x => '<li>' + icon('check', 15) + h(x) + '</li>').join('') + '</ul></aside></div></div></section>' +
 
-    '<section id="rooms" style="padding-top:0"><div class="wrap"><div class="sec-h"><h2>' + tb('Room types', 'রুমের ধরন') + '</h2><p id="stayLine"></p></div><div class="rooms" id="roomList"></div></div></section>' +
+    '<section id="rooms" style="padding-top:0"><div class="wrap"><div class="sec-h"><h2>' + tb('Room types', 'রুমের ধরন') + '</h2><p id="stayLine"></p></div><div class="rfilt" id="rfilt" role="group" aria-label="' + tb('Filter rooms', 'রুম বাছাই') + '"></div><div class="rooms" id="roomList"></div></div></section>' +
 
     sec('facts', tb('Quick facts', 'জরুরি তথ্য'), '', '<div class="card qf"><table><thead><tr><th>' + tb('Check-in and check-out', 'চেক-ইন ও চেক-আউট') + '</th><th>' + tb('Rooms', 'রুম') + '</th><th>' + tb('Dining', 'খাবার') + '</th><th>' + tb('Parking', 'পার্কিং') + '</th><th>' + tb('Payment', 'পেমেন্ট') + '</th><th>' + tb('Location', 'অবস্থান') + '</th></tr></thead><tbody><tr>' +
       '<td>' + tb('Check-in', 'চেক-ইন') + ' ' + h(st.check_in_time) + '<br>' + tb('Check-out', 'চেক-আউট') + ' ' + h(st.check_out_time) + '</td><td>' + all('rooms').length + ' ' + tb('rooms, ' + types.length + ' room types', 'রুম, ' + types.length + ' ধরনের') + '</td><td>' + tb('Restaurant & café, room service 24 hours', 'রেস্টুরেন্ট ও ক্যাফে, ২৪ ঘণ্টা রুম সার্ভিস') + '</td><td>' + tb('Free basement parking', 'ফ্রি বেসমেন্ট পার্কিং') + '</td><td>' + tb('Cash, card, bKash, Nagad at the hotel', 'হোটেলে নগদ, কার্ড, বিকাশ, নগদ') + '</td><td>' + h(placeLine()) + '</td></tr></tbody></table></div>') +
@@ -92,7 +92,7 @@ function page() {
     '<div><h4>' + tb('Discover', 'ঘুরে দেখুন') + '</h4><a href="#dining">' + tb('Restaurant', 'রেস্টুরেন্ট') + '</a><a href="#menu">' + tb('Menu', 'মেনু') + '</a><a href="#amenities">' + tb('Services', 'সুবিধা') + '</a><a href="#gallery">' + tb('Gallery', 'ছবি') + '</a><a href="#nearby">' + tb('Nearby', 'আশেপাশে') + '</a></div>' +
     '<div><h4>' + tb('Contact', 'যোগাযোগ') + '</h4><a href="tel:' + h(String(st.phone).replace(/[^\d+]/g, '')) + '">' + h(st.phone) + '</a><a href="mailto:' + h(st.email) + '">' + h(st.email) + '</a><a href="#location">' + h(placeLine()) + '</a></div>' +
     '<div><h4>' + tb('Hotel', 'হোটেল') + '</h4><a href="#overview">' + tb('About the hotel', 'হোটেল সম্পর্কে') + '</a><a href="#location">' + tb('Location and map', 'ঠিকানা ও ম্যাপ') + '</a><a href="staff.html" rel="nofollow">Staff login</a></div></div>' +
-    '<div class="fmeta"><span class="lc">' + h(LANG.toUpperCase()) + '</span><b>BDT</b></div>' +
+    '<div class="fmeta"><span class="lc">' + flag(LANG) + '<span>' + h(LANGS.find(l => l[0] === LANG)[1]) + '</span></span><b>BDT</b></div>' +
     '<div class="fcp">© ' + new Date().getFullYear() + ' ' + h(st.hotel_name) + '. ' + tb('All rights reserved.', 'সর্বস্বত্ব সংরক্ষিত।') + '</div>' +
     '<div class="fnames"><img src="' + logoSrc('navy') + '" alt="' + h(st.hotel_name) + '" width="110" height="36" loading="lazy"><span class="sep"></span><div class="cr"><small>Designed &amp; developed by</small><div><a href="https://www.linkedin.com/in/abid-islam-a926ab2b5/" target="_blank" rel="noopener">Abid Islam</a><i></i><a href="https://boostnixmedia.com/" target="_blank" rel="noopener">Boostnix Media</a><i></i><span>Abidora</span></div></div></div></div></footer>' +
     '<div class="mbar"><div><small>' + tb('Rooms from', 'রুম শুরু') + '</small><b>' + money(minRate) + '</b> <small style="display:inline">/ ' + tb('night', 'রাত') + '</small></div><a class="btn btn-dark" href="#top" data-a="toTop">' + tb('Book now', 'বুক করুন') + '</a></div>';
@@ -110,17 +110,24 @@ function menuItems() {
   return all('menu_items').filter(m => m.category_id === MENU_CAT && m.available).map(m => '<div class="mi">' + (m.photo ? '<img src="' + h(m.photo) + '" alt="" loading="lazy" width="56" height="56">' : '<span class="mi-ph">' + icon('tools-kitchen-2', 20) + '</span>') +
     '<div class="mi-t"><b>' + h(m.name) + '</b>' + (m.veg ? '<small class="veg">' + tb('Vegetarian', 'নিরামিষ') + '</small>' : '') + '</div><span class="mi-p">' + money(m.price) + '</span></div>').join('');
 }
+let RF = 'all';
 function renderRooms() {
   const n = stayNights();
   document.getElementById('stayLine').textContent = tb('{1} to {2} · {3} nights · {4} guests', '{1} থেকে {2} · {3} রাত · {4} জন').replace('{1}', dfmt(Q.ci)).replace('{2}', dfmt(Q.co)).replace('{3}', n).replace('{4}', Q.g);
-  document.getElementById('roomList').innerHTML = sellTypes().map(tp => {
+  const RFS = [['all', tb('All rooms', 'সব রুম')], ['free', tb('Available', 'খালি আছে')], ['family', tb('3+ adults', '৩+ বড় মানুষ')], ['lux', tb('Suites first', 'স্যুট আগে')]];
+  document.getElementById('rfilt').innerHTML = RFS.map(([k, l]) => '<button type="button" data-a="rf" data-id="' + k + '" class="' + (RF === k ? 'on' : '') + '" aria-pressed="' + (RF === k) + '">' + h(l) + '</button>').join('');
+  let list = sellTypes();
+  if (RF === 'free') list = list.filter(tp => freeOf(tp.id).length && Q.g <= +tp.adults + +tp.children);
+  if (RF === 'family') list = list.filter(tp => +tp.adults >= 3);
+  if (RF === 'lux') list = list.slice().sort((a, b) => quote(b.id).rate - quote(a.id).rate);
+  document.getElementById('roomList').innerHTML = (list.length ? '' : '<p class="rnone">' + tb('No rooms match. Try another filter or other dates.', 'মিলছে না। অন্য বাছাই বা অন্য তারিখ দেখুন।') + '</p>') + list.map(tp => {
     const q = quote(tp.id), free = freeOf(tp.id).length, cap = +tp.adults + +tp.children, fits = Q.g <= cap;
     const av = !fits ? '<div class="avail no">' + tb('Up to ' + cap + ' guests', 'সর্বোচ্চ ' + cap + ' জন') + '</div>' : free === 0 ? '<div class="avail no">' + tb('Sold out for these dates', 'এই তারিখে খালি নেই') + '</div>' : free <= 2 ? '<div class="avail low">' + tb('Only ' + free + ' left', 'আর মাত্র ' + free + 'টি') + '</div>' : '<div class="avail ok">' + tb('Available', 'খালি আছে') + '</div>';
     return '<article class="room"><div class="ph"><img src="' + h(tp.photo) + '" alt="" loading="lazy" width="720" height="480"><span class="tag">' + h(tp.size) + '</span><h3>' + h(tp.name) + '</h3></div><div class="bd"><div class="rn">' + h(tp.name) + '</div>' +
       '<div class="meta"><span>' + icon('bed', 16) + h(tp.beds) + '</span><span>' + icon('users', 16) + tb('Up to ' + tp.adults + ' adults', 'সর্বোচ্চ ' + tp.adults + ' জন বড়') + '</span></div>' +
       (tp.description ? '<p>' + h(tp.description) + '</p>' : '') +
       '<ul>' + String(tp.amenities || '').split(',').slice(0, 3).map(a => '<li>' + h(a.trim()) + '</li>').join('') + '</ul>' +
-      '<div class="ft"><div class="price"><b>' + money(q.rate) + '</b> <small>/ ' + tb('night', 'রাত') + '</small><span class="tot">' + tb('{1} total for {2} nights', '{2} রাতে মোট {1}').replace('{1}', money(q.total)).replace('{2}', q.n) + '</span>' + av + '</div>' +
+      '<div class="ft"><div class="price"><b>' + money(q.rate) + '</b> <small>/ ' + tb('night', 'রাত') + '</small><span class="tot">' + tb('{1} total for {2} nights, taxes and service included', '{2} রাতে মোট {1}, ট্যাক্স ও সার্ভিস সহ').replace('{1}', money(q.total)).replace('{2}', q.n) + '</span>' + av + '</div>' +
       '<button class="btn btn-dark bk" data-a="book" data-id="' + tp.id + '"' + (free && fits ? '' : ' disabled') + '>' + tb('Book room', 'রুম বুক করুন') + '</button></div></div></article>';
   }).join('');
 }
@@ -197,9 +204,19 @@ function confirmBooking(typeId) {
 /* visitor tracking (demo: kept in this browser only, no personal details) */
 function trk(kind, key) { try { const V = JSON.parse(localStorage.getItem('hms-visits') || '{}'); V[kind] = V[kind] || {}; V[kind][key] = (V[kind][key] || 0) + 1; localStorage.setItem('hms-visits', JSON.stringify(V)); } catch (e) {} }
 function trkOnce(kind, key) { try { const f = 'trk-' + kind + '-' + key; if (sessionStorage.getItem(f)) return; sessionStorage.setItem(f, 1); } catch (e) {} trk(kind, key); }
+/* small round flags (drawn as SVG, no emoji) */
+const FLAGS = {
+  en: '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="2"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#c8102e" stroke-width="6"/></svg>',
+  bn: '<svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice"><rect width="30" height="20" fill="#006a4e"/><circle cx="14" cy="10" r="6" fill="#f42a41"/></svg>',
+  ar: '<svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice"><rect width="30" height="20" fill="#006c35"/><path d="M9 8.2h12M10 9.8h10" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><path d="M9 13h12" stroke="#fff" stroke-width="1.2"/><path d="M21 12.2l1.5.8-1.5.8z" fill="#fff"/></svg>',
+  hi: '<svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#ff9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.4" fill="none" stroke="#000080" stroke-width=".7"/><circle cx="15" cy="10" r=".5" fill="#000080"/></svg>',
+  zh: '<svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice"><rect width="30" height="20" fill="#de2910"/><path d="M10 4.2l1.3 4h4.2l-3.4 2.5 1.3 4-3.4-2.5-3.4 2.5 1.3-4-3.4-2.5h4.2z" fill="#ffde00"/></svg>',
+  ja: '<svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>'
+};
+const flag = c => '<span class="flag" aria-hidden="true">' + (FLAGS[c] || '') + '</span>';
 const LANGS = [['en', 'English'], ['bn', 'বাংলা'], ['ar', 'العربية'], ['hi', 'हिन्दी'], ['zh', '中文'], ['ja', '日本語']];
 if (!LANGS.some(l => l[0] === LANG)) LANG = 'en';
-function langMenu() { return '<details class="lmenu"><summary class="pill" aria-label="Language" title="' + h(LANGS.find(l => l[0] === LANG)[1]) + '"><span class="lcode">' + h(LANG.toUpperCase()) + '</span></summary><div class="lm">' + LANGS.map(([c, n]) => '<button data-a="setLang" data-id="' + c + '" lang="' + c + '" class="' + (c === LANG ? 'on' : '') + '">' + h(n) + '</button>').join('') + '</div></details>'; }
+function langMenu() { return '<details class="lmenu"><summary class="pill" aria-label="Language" title="' + h(LANGS.find(l => l[0] === LANG)[1]) + '">' + flag(LANG) + '</summary><div class="lm">' + LANGS.map(([c, n]) => '<button data-a="setLang" data-id="' + c + '" lang="' + c + '" class="' + (c === LANG ? 'on' : '') + '">' + flag(c) + '<span>' + h(n) + '</span></button>').join('') + '</div></details>'; }
 function setLang(c) {
   LANG = c; try { sessionStorage.setItem('hms-lang', c); } catch (x) {}
   if (['ar', 'hi', 'zh', 'ja'].includes(c) && !(window.XL && XL[c])) { const sc = document.createElement('script'); sc.src = 'site/lang/' + c + '.js?v=' + VERSION; sc.onload = boot; sc.onerror = () => { LANG = 'en'; boot(); }; document.head.appendChild(sc); return; }
@@ -256,8 +273,9 @@ window.addEventListener('online', () => toastS(tb('You are back online.', 'ই�
   addEventListener('hashchange', () => setTimeout(upd, 60)); new MutationObserver(() => setTimeout(upd, 30)).observe(document.body, { childList: true }); setTimeout(upd, 300); })();
 
 /* phone menu: sections, language, staff login */
+GACT.rf = id => { RF = id; renderRooms(); };
 GACT.siteMenu = () => { const old = document.querySelector('.smenu'); if (old) { old.remove(); return; }
   const links = [...document.querySelectorAll('#tabs a')].map(a => '<a href="' + a.getAttribute('href') + '">' + a.innerHTML + '</a>').join('');
   const d = document.createElement('div'); d.className = 'smenu';
-  d.innerHTML = '<div class="sm-p"><div class="sm-h"><b>' + tb('Menu', 'মেনু') + '</b><button class="ic-btn" data-a="siteMenu" aria-label="Close">' + icon('x', 20) + '</button></div><nav>' + links + '</nav><div class="sm-l"><small>' + tb('Language', 'ভাষা') + '</small><div>' + LANGS.map(([c, n]) => '<button data-a="setLang" data-id="' + c + '" class="' + (c === LANG ? 'on' : '') + '">' + h(n) + '</button>').join('') + '</div></div><div class="sm-f"><span class="cur">BDT</span><a class="btn btn-line" href="staff.html" rel="nofollow">' + icon('lock', 15) + 'Staff login</a></div></div>';
+  d.innerHTML = '<div class="sm-p"><div class="sm-h"><b>' + tb('Menu', 'মেনু') + '</b><button class="ic-btn" data-a="siteMenu" aria-label="Close">' + icon('x', 20) + '</button></div><nav>' + links + '</nav><div class="sm-l"><small>' + tb('Language', 'ভাষা') + '</small><div>' + LANGS.map(([c, n]) => '<button data-a="setLang" data-id="' + c + '" class="' + (c === LANG ? 'on' : '') + '">' + flag(c) + '<span>' + h(n) + '</span></button>').join('') + '</div></div><div class="sm-f"><span class="cur">BDT</span><a class="btn btn-line" href="staff.html" rel="nofollow">' + icon('lock', 15) + 'Staff login</a></div></div>';
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('nav a')) d.remove(); }); document.body.appendChild(d); };
