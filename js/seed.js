@@ -2,7 +2,7 @@
 'use strict';
 /* Brand: logo images come from Settings (navy for light backgrounds, white for dark ones) */
 function brandImg(variant = 'navy', hgt = 44, cls = 'blogo') {
-  const st = S(); const src = variant === 'white' ? (st.logo_white || 'img/logo-white.webp') : (st.logo_navy || 'img/logo-navy.webp');
+  const st = S(); const src = variant === 'white' ? (st.logo_white || 'img/logo-white.webp') : (st.logo_navy || 'img/logo-black.webp');
   return '<img class="' + cls + '" src="' + h(A(src)) + '" alt="' + h(st.hotel_name || '') + '" style="height:' + hgt + 'px">';
 }
 function markSvg(size = 40) { const st = S(); if (st.logo_navy) return '<span class="bmark bm-txt" aria-hidden="true">' + h(String(st.hotel_name || 'H').trim().charAt(0)) + '</span>'; return '<img class="bmark" src="' + A('img/favicon.png') + '" alt="" width="' + size + '" height="' + size + '">'; }

@@ -2,7 +2,7 @@
 'use strict';
 
 function setTheme(th) { document.documentElement.dataset.theme = th; try { localStorage.setItem('hms-theme', th); } catch (e) {} themeLogos(); }
-function themeLogos() { const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); const st = S(); $$('img.themed').forEach(i => i.src = dark ? (st.logo_white || 'img/logo-white.webp') : (st.logo_navy || 'img/logo-navy.webp')); }
+function themeLogos() { const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); const st = S(); $$('img.themed').forEach(i => i.src = dark ? (st.logo_white || 'img/logo-white.webp') : (st.logo_navy || 'img/logo-black.webp')); }
 GACT.theme = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 GACT.lang = () => { LANG = LANG === 'bn' ? 'en' : 'bn'; try { localStorage.setItem('hms-lang', LANG); } catch (e) {} document.body.className = 'lang-' + LANG; boot(); };
 GACT.side = () => document.body.classList.toggle('side-open');
@@ -96,7 +96,7 @@ function shell() {
   const bb = ['dashboard', 'bookings', 'frontdesk', 'billing'].filter(k => can(k));
   for (const [k] of MODULES) { if (bb.length >= 4) break; if (can(k) && !bb.includes(k)) bb.push(k); }
   document.getElementById('root').innerHTML =
-    '<div class="app"><aside class="side"><a class="brand" href="#dashboard" title="' + h(S().hotel_name) + '">' + brandImg('white', 50) + markSvg(40) + '</a>' +
+    '<div class="app"><aside class="side"><a class="brand" href="#dashboard" title="' + h(S().hotel_name) + '">' + brandImg(document.documentElement.dataset.theme === 'dark' ? 'white' : 'navy', 50, 'blogo themed') + markSvg(40) + '</a>' +
     '<nav class="nav">' + nav + '</nav><div class="side-foot">' + icon('shield-lock', 16) + '<span>' + h(r ? r.name : '') + ' · v' + VERSION + '</span></div></aside><div class="scrim" data-a="side"></div>' +
     '<main class="main"><header class="top">' +
     '<a href="#dashboard" class="only-m top-logo">' + brandImg('navy', 30, 'blogo themed') + '</a><span class="demo-badge" title="' + h(tb('Sample data. Safe to try anything.', 'নমুনা ডেটা। নির্ভয়ে সব চালিয়ে দেখুন।')) + '">' + h(tb('Demo', 'ডেমো')) + '</span><button class="icon-btn only-d" data-a="collapse" aria-label="Collapse menu">' + icon('menu-2') + '</button>' +

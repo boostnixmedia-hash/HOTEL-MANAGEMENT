@@ -54,4 +54,4 @@ The Northmere House logo and favicon were supplied by the hotel owner.
 
 ## Fonts
 
-Hanken Grotesk, Hind Siliguri and Cormorant Garamond (website headings), self-hosted from Google Fonts, SIL Open Font License 1.1.
+Hanken Grotesk and Hind Siliguri, self-hosted from Google Fonts, SIL Open Font License 1.1.

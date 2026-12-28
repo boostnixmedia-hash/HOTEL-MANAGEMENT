@@ -575,3 +575,33 @@ button,input,select,textarea{font:inherit;color:inherit}
 .demo-acc button.on{border-color:var(--p);box-shadow:0 0 0 2px color-mix(in srgb,var(--p) 25%,transparent)}
 @media(max-width:760px){.demo-acc button{min-height:44px;padding:6px 8px}.demo-acc button small{font-size:11.5px}}
 em,i{font-style:normal}.dot,.cnt,.badge,.kpi b,.num{font-variant-numeric:tabular-nums}
+/* ---- Black & white look (owner: only black, white and grey; colour only from photos) ---- */
+:root{--p:#141414;--p2:#3a3a3a;--pd:#000;--gold:#8c8c8c;--gold-s:#f2f2f2;--bg:#f2f2f2;--soft:#f2f2f2;--line:#e3e3e3;
+  --side:#fff;--side-ink:#3a3a3a;--side-mut:#8c8c8c;--side-on:#141414}
+:root[data-theme=dark]{--p:#f2f2f2;--p2:#d0d0d0;--pd:#fff;--on-p:#111;--gold:#9a9a9a;--side:#111;--side-ink:#cfcfcf;--side-mut:#8a8a8a}
+.side{border-right:1px solid var(--line)}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+.nav a.on,:root[data-theme=dark] .nav a.on{background:var(--p);color:var(--on-p)}
+.side-foot{border-top-color:var(--line)}
+.nav a .cnt{background:var(--soft);color:var(--ink);border:1px solid var(--line);line-height:18px}
+.nav a.on .cnt{background:#fff;color:#141414;border-color:#fff}
+.hero,:root[data-theme=dark] .hero{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.hero::after{display:none}
+.hero p{opacity:1;color:var(--mut)}
+.hero .btn{background:var(--card);border-color:var(--line);color:var(--ink)}.hero .btn:hover{background:var(--soft)}
+.hero .btn.gold{background:var(--p);border-color:var(--p);color:var(--on-p)}
+.kpi.accent,:root[data-theme=dark] .kpi.accent{background:var(--card);border-color:var(--line);color:var(--ink)}
+.kpi.accent .k-top{color:var(--mut)}.kpi.accent .k-top i{background:var(--soft);color:var(--ink)}.kpi.accent small{color:var(--mut)}
+.login .art{background-color:#111}
+.login .art::before{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.12) 40%,rgba(0,0,0,.72))}
+.demo-acc button.on{border-color:var(--p);box-shadow:0 0 0 1px var(--p)}
+.badge{background:var(--soft);color:var(--ink)}
+.badge::before{background:var(--tc)}
+.mini-rooms a{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:inset 0 -3px 0 var(--tc)}
+.bk,.bk.s-confirmed,.bk.s-checked_in,.bk.s-pending,.bk.s-checked_out{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 2px #0000000f}
+.bk.s-confirmed{border-left:4px solid var(--blue)}.bk.s-checked_in{border-left:4px solid var(--green)}.bk.s-pending{border-left:4px solid var(--amber);border-style:dashed dashed dashed solid}.bk.s-checked_out{border-left:4px solid var(--gray);color:var(--mut)}
+.demo-badge{color:var(--ink);background:var(--card);border-color:var(--line)}
+.av{background:var(--soft);color:var(--ink)}
+.tape .th.we{background:#e9e9e9}
+.tape .bk,.tape .bk.s-confirmed,.tape .bk.s-checked_in,.tape .bk.s-pending,.tape .bk.s-checked_out{background:var(--card);color:var(--ink)}
+.tape .bk.s-confirmed{border-left:4px solid var(--blue)}.tape .bk.s-checked_in{border-left:4px solid var(--green)}.tape .bk.s-pending{border-left:4px solid var(--amber)}.tape .bk.s-checked_out{border-left:4px solid var(--gray);color:var(--mut)}

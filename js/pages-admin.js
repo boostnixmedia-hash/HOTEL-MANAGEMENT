@@ -238,7 +238,7 @@ const SET_TABS = [['hotel', 'Hotel & logo', 'হোটেল ও লোগো'],
 PAGES.settings = el => {
   const S0 = st('set', { tab: 'hotel' });
   const s = S(), ed = canEdit('settings');
-  const lgN = s.logo_navy || 'img/logo-navy.webp', lgW = s.logo_white || 'img/logo-white.webp';
+  const lgN = s.logo_navy || 'img/logo-black.webp', lgW = s.logo_white || 'img/logo-white.webp';
   el.innerHTML = head(t('Settings'), h(tb('Hotel name, logo, tax, times and data backup', 'হোটেলের নাম, লোগো, ট্যাক্স, সময় আর ডেটা ব্যাকআপ'))) +
     tabs(SET_TABS.map(([k, en, bn]) => [k, tb(en, bn)]), S0.tab, 'setTab') + '<div id="setBody"></div>';
   const B = $('#setBody');
