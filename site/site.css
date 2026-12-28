@@ -347,3 +347,7 @@ html,body{max-width:100%}
 /* safety net: the page itself never pans sideways, even when the browser is zoomed in */
 html,body{overflow-x:clip}
 .collage .big .btn{max-width:calc(100% - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* PC: calm, equal space on both sides (about 128px on a 1366 screen); header, search, cards and footer share the same edges */
+@media (min-width:761px){
+  .wrap{max-width:none;width:min(1180px,calc(100% - 2*clamp(28px,9.4vw,128px)));padding-left:0;padding-right:0}
+}
