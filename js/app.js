@@ -47,15 +47,14 @@ function showLogin(err) {
     '<small style="opacity:.7">© ' + new Date().getFullYear() + ' ' + h(st.hotel_name) + '</small></div>' +
     '<div class="form-side"><form class="form" id="loginForm" novalidate>' +
     '<div class="row between" style="flex-wrap:nowrap"><div class="login-logo">' + brandImg(document.documentElement.dataset.theme === 'dark' ? 'white' : 'navy', 46, 'blogo themed') + '</div><button type="button" class="icon-btn" data-a="lang" aria-label="Language"><span class="lang-pill">' + (LANG === 'bn' ? 'EN' : 'বাং') + '</span></button></div>' +
-    '<div><h1>' + h(tb('Hotel management demo', 'হোটেল ম্যানেজমেন্ট ডেমো')) + '</h1><p class="muted" style="margin:4px 0 0">' + h(tb('Tap a staff role to sign in and explore with sample data.', 'যেকোনো স্টাফ রোলে চাপ দিয়ে ঢুকুন, নমুনা ডেটা দিয়ে সব দেখুন।')) + '</p></div>' +
+    '<div><h1>' + h(tb('Hotel management demo', 'হোটেল ম্যানেজমেন্ট ডেমো')) + '</h1><p class="muted" style="margin:4px 0 0">' + h(tb('Sign in and explore every module with sample data.', 'লগইন করে নমুনা ডেটা দিয়ে সব মডিউল দেখুন।')) + '</p></div>' +
     (err ? '<div class="toast t-red" style="position:static;animation:none">' + icon('alert-triangle', 18) + '<span>' + h(err) + '</span></div>' : '') +
-    '<div class="demo-acc">' + accs.map(([u, p, r, rb, ic]) => '<button type="button" data-a="demoacc" data-id="' + u + '|' + p + '">' + icon(ic, 20) + '<span><b>' + h(tb(r, rb)) + '</b><small>' + u + ' / ' + p + '</small></span></button>').join('') + '</div>' +
-    '<details class="pw-login"' + (err || !isPhone() ? ' open' : '') + '><summary>' + h(tb('Sign in with username and password', 'ইউজারনেম ও পাসওয়ার্ড দিয়ে লগইন')) + '</summary>' +
-    '<label class="fld"><span>' + t('Username') + '</span><input id="lu" name="u" autocomplete="username" autocapitalize="off" required></label>' +
-    '<label class="fld"><span>' + t('Password') + '</span><input id="lp" name="p" type="password" autocomplete="current-password" required></label>' +
-    '<button class="btn pri" style="height:46px;font-size:15px;width:100%;justify-content:center">' + icon('login', 18) + t('Sign in') + '</button></details>' +
+    '<label class="fld"><span>' + t('Username') + '</span><input id="lu" name="u" autocomplete="username" autocapitalize="off" value="admin" required></label>' +
+    '<label class="fld"><span>' + t('Password') + '</span><input id="lp" name="p" type="password" autocomplete="current-password" value="admin123" required></label>' +
+    '<button class="btn pri" style="height:48px;font-size:15px;width:100%;justify-content:center">' + icon('login', 18) + t('Sign in') + '</button>' +
+    '<div class="demo-pick"><div class="muted dp-h">' + h(tb('Demo logins: tap one to fill the boxes', 'ডেমো লগইন: চাপ দিলে ঘরে বসে যাবে')) + '</div><div class="demo-acc">' + accs.map(([u, p, r, rb, ic], i) => '<button type="button" class="' + (i ? '' : 'on') + '" data-a="demoacc" data-id="' + u + '|' + p + '">' + icon(ic, 18) + '<span><b>' + h(tb(r, rb)) + '</b><small>' + u + ' / ' + p + '</small></span></button>').join('') + '</div></div>' +
     credit() + '</form></div></div>';
-  ACT = { demoacc: id => { const [u, p] = id.split('|'); $('#lu').value = u; $('#lp').value = p; $('#loginForm').requestSubmit(); } };
+  ACT = { demoacc: id => { const [u, p] = id.split('|'); $('#lu').value = u; $('#lp').value = p; document.querySelectorAll('.demo-acc button').forEach(b => b.classList.toggle('on', b.dataset.id === id)); } };
   $('#loginForm').addEventListener('submit', async e => {
     e.preventDefault();
     const u = $('#lu').value.trim().toLowerCase(), p = $('#lp').value;
@@ -114,7 +113,7 @@ function shell() {
     '<button class="it" data-a="myProfile">' + icon('key', 18) + h(tb('Profile & password', 'প্রোফাইল ও পাসওয়ার্ড')) + '</button>' +
     '<button class="it" data-a="resetDemo">' + icon('refresh', 18) + h(tb('Reset demo data', 'ডেমো ডেটা রিসেট')) + '</button>' +
     '<button class="it" data-a="logout">' + icon('logout', 18) + t('Logout') + '</button></div></div></div></header>' +
-    '<div class="content" id="view"></div><footer class="foot"><div>© ' + new Date().getFullYear() + ' ' + h(S().hotel_name) + '. ' + h(tb('All rights reserved.', 'সর্বস্বত্ব সংরক্ষিত।')) + '</div>' + credit() + '</footer></main></div>' +
+    '<div class="content" id="view"></div><footer class="foot"><div>© ' + new Date().getFullYear() + ' ' + h(S().hotel_name) + '. ' + h(tb('All rights reserved.', 'সর্বস্বত্ব সংরক্ষিত।')) + '</div></footer></main></div>' +
     '<nav class="bbar">' + bb.map(k => '<a href="#' + k + '" data-nav="' + k + '">' + icon(MOD[k][2], 22) + '<span>' + h(BBL[k] || t(MOD[k][1]).split(/ [&/]/)[0].replace(' Management', '')) + '</span></a>').join('') + '<a href="#" data-a="more" class="bb-more">' + icon('layout-grid', 22) + '<span>' + h(tb('More', 'আরও')) + '</span></a></nav>';
   bindSearch();
 }
