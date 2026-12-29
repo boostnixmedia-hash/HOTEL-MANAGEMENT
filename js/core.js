@@ -1,6 +1,6 @@
 /* Hotel Management System - demo core: helpers, data store, auth, layout, UI kit */
 'use strict';
-const VERSION = '1.5.4';
+const VERSION = '1.5.5';
 const PAGES = {};
 let CUR = 'dashboard';
 const $ = (s, el = document) => el.querySelector(s);
@@ -51,14 +51,17 @@ const BN = {
   'Tasks': 'কাজ', 'Lost & found': 'হারানো-প্রাপ্তি', 'Purchases': 'কেনাকাটা', 'Suppliers': 'সাপ্লায়ার', 'From': 'থেকে', 'To': 'পর্যন্ত', 'Kitchen': 'কিচেন', 'Settle bill': 'বিল মেটান', 'Room change': 'রুম বদল',
   'Extend stay': 'সময় বাড়ান', 'Late check-out': 'লেট চেক-আউট', 'Overview': 'সারসংক্ষেপ', 'Notifications': 'নোটিফিকেশন', 'More': 'আরও', 'Booking': 'বুকিং', 'Restaurant': 'রেস্টুরেন্ট', 'Check-in': 'চেক-ইন', 'Check-out': 'চেক-আউট',
 };
-const t = s => LANG === 'bn' ? (BN[s] || s) : s;
-const tb = (en, bn) => LANG === 'bn' ? bn : LANG === 'en' ? en : xlate(en);
+const t = s => LANG === 'bn' && (!BN_LIGHT || BN_FULL) ? (BN[s] || s) : s;
+/* BN_LIGHT (public website only): the Bangla version is mostly English, with Bangla kept for the booking steps (owner, 29 Dec).
+   Set BN_LIGHT = false in site/site.js to bring the full Bangla website back. The staff app is not affected. */
+let BN_LIGHT = false, BN_FULL = false;
+const tb = (en, bn) => LANG === 'bn' ? (BN_LIGHT && !BN_FULL ? en : bn) : LANG === 'en' ? en : xlate(en);
 function xlate(en) {
   const d = (window.XL || {})[LANG]; if (!d) return en; if (d[en] != null) return d[en];
   for (const k in d) { if (k.indexOf('{1}') < 0) continue; const re = d['\u0000re' + k] || (d['\u0000re' + k] = new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\d)\}/g, '(.+?)') + '$')); const m = en.match(re); if (m) return d[k].replace(/\{(\d)\}/g, (x, i) => m[+i]); }
   return en;
 }
-const nightsTxt = n => n + ' ' + (LANG === 'bn' ? 'রাত' : n === 1 ? 'night' : 'nights');
+const nightsTxt = n => n + ' ' + (LANG === 'bn' && (!BN_LIGHT || BN_FULL) ? 'রাত' : n === 1 ? 'night' : 'nights');
 
 /* ---------- data store (browser storage, demo only) ---------- */
 const KEY = 'hms-northmere-v1';
