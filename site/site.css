@@ -692,3 +692,16 @@ body{background:#fff}
 .mbar .btn{background:var(--blue2)}
 .foot2{background:var(--soft)}
 .tag{background:#fff}
+/* v1.6.1: no sideways scrolling, cards go down the page (owner, 29 Dec) */
+.rail{display:grid;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;scroll-snap-type:none;gap:16px;padding:2px 0 0;margin:0}
+#rtype,#rbest{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rail-btn{display:none!important}
+.rfilt,.kpills{flex-wrap:wrap;overflow:visible}
+@media (max-width:1100px){.rail{grid-template-columns:repeat(3,minmax(0,1fr))}#rbest{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .rail,#rtype{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0}
+  #rbest{grid-template-columns:1fr;gap:14px}
+  .rfilt{margin-right:0;padding-right:0}
+  .pcard b{font-size:14.5px}
+}
+.mtabs{flex-wrap:wrap;overflow:visible}
