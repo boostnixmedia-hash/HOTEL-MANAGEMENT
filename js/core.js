@@ -1,6 +1,6 @@
 /* Hotel Management System - demo core: helpers, data store, auth, layout, UI kit */
 'use strict';
-const VERSION = '1.6.1';
+const VERSION = '1.6.2';
 const PAGES = {};
 let CUR = 'dashboard';
 const $ = (s, el = document) => el.querySelector(s);

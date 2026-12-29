@@ -705,3 +705,14 @@ body{background:#fff}
   .pcard b{font-size:14.5px}
 }
 .mtabs{flex-wrap:wrap;overflow:visible}
+/* credit row: each name as its own colourful mark (owner, 29 Dec) */
+.fnames .cr div{gap:18px}
+.fnames .mk{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:800;letter-spacing:-.1px;text-decoration:none}
+.fnames .mk .mi{width:20px;height:20px;border-radius:5px;display:inline-grid;place-items:center;color:#fff;font-size:11.5px;font-weight:800;line-height:1;flex:none;font-family:Arial,Helvetica,sans-serif}
+.fnames .mk-ab{color:#0a66c2}.fnames .mk-ab .mi{background:#0a66c2;text-transform:lowercase}
+.fnames .mk-bx{background:linear-gradient(90deg,#ff8a3d,#f04e23);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fnames .mk-bx .mi{background:linear-gradient(135deg,#ff8a3d,#f04e23);-webkit-text-fill-color:#fff;color:#fff}
+.fnames .mk-ad{background:linear-gradient(90deg,#7b3fe4,#d63a8a);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;letter-spacing:.2px}
+.fnames .mk-ad .mi{background:linear-gradient(135deg,#7b3fe4,#d63a8a);-webkit-text-fill-color:#fff;color:#fff;font-style:normal;border-radius:50%}
+.fnames .mk:hover{text-decoration:none;filter:brightness(1.08)}
+@media (max-width:760px){.fnames .cr div{justify-content:center;gap:12px 16px}}
